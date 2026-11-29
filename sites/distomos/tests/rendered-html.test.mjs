@@ -27,6 +27,8 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(html, /https:\/\/open\.spotify\.com\/show\/033OoZlyZBlEwCd6kmNdpT/);
   assert.match(html, /https:\/\/www\.youtube\.com\/@TheContextWindow-q1z/);
   assert.match(html, /href="\/business"/);
+  assert.match(html, /Monday Numbers/);
+  assert.match(html, /https:\/\/monday\.distomostech\.com/);
   assert.match(html, /class="playback-icon"/);
   assert.doesNotMatch(html, /▶|Ⅱ/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SoundHelix/i);
@@ -42,6 +44,9 @@ test("server-renders the business inquiries page", async () => {
   assert.match(html, /mailto:james@distomostech\.com/);
   assert.match(html, /Partnerships/);
   assert.match(html, /Sponsorships/);
+  assert.match(html, /Looking for Monday Numbers\? See the product page and waitlist\./);
+  assert.match(html, /https:\/\/monday\.distomostech\.com/);
+  assert.doesNotMatch(html, /Jobber|\$412/);
 });
 
 test("ships the required imagery and pipeline-owned episode data", async () => {
