@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const contextWindowUrl = "https://contextwindow.distomostech.com";
+const mondayUrl = "https://monday.distomostech.com";
 const inquiryEmail = "james@distomostech.com";
 const inquiryHref = `mailto:${inquiryEmail}?subject=Business%20inquiry%20for%20Distomos`;
 
@@ -24,7 +25,7 @@ export default function Business() {
       <div className="business-shade" />
       <header>
         <Link className="wordmark" href="/" aria-label="Distomos home"><i>D</i><span>DISTOMOS</span></Link>
-        <nav><Link href="/">Home</Link><a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">The Context Window</a></nav>
+        <nav><Link href="/">Home</Link><a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">The Context Window</a><a href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers</a></nav>
         <a className="nav-cta" href={inquiryHref}>Get in touch <b>↗</b></a>
       </header>
       <div className="business-copy shell">
@@ -42,8 +43,8 @@ export default function Business() {
     </section>
     <section className="business-contact shell">
       <p className="index">02 / START A CONVERSATION</p>
-      <div><h2>Tell us what you are<br />trying to make possible.</h2><p>Include a short description of your organization, the opportunity, and any timing that matters. We will respond if there is a strong fit.</p><a href={inquiryHref}>Write to Distomos <b>↗</b></a></div>
+      <div><h2>Tell us what you are<br />trying to make possible.</h2><p>Include a short description of your organization, the opportunity, and any timing that matters. We will respond if there is a strong fit.</p><a href={inquiryHref}>Write to Distomos <b>↗</b></a><p>Looking for Monday Numbers? See the product page and waitlist.</p><a href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers <b>↗</b></a></div>
     </section>
-    <footer className="shell"><Link className="wordmark" href="/"><i>D</i><span>DISTOMOS</span></Link><p>Publisher of The Context Window.<br />Signal over noise, every morning.</p><nav><Link href="/">Home</Link><a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">The Context Window</a><a href={inquiryHref}>Email us</a></nav><div className="footer-bottom"><span>© 2026 DISTOMOS</span><span>BUSINESS INQUIRIES</span><span>DENVER, COLORADO</span></div></footer>
+    <footer className="shell"><Link className="wordmark" href="/"><i>D</i><span>DISTOMOS</span></Link><p>Publisher of The Context Window.<br />Signal over noise, every morning.</p><nav><Link href="/">Home</Link><a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">The Context Window</a><a href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers</a><a href={inquiryHref}>Email us</a></nav><div className="footer-bottom"><span>© 2026 DISTOMOS</span><span>BUSINESS INQUIRIES</span><span>DENVER, COLORADO</span></div></footer>
   </main>;
 }
