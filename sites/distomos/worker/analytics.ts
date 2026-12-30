@@ -1,5 +1,5 @@
 export const pages = ["/", "/scriptrunner-cloud", "/business"];
-export const events = ["page-view", "cta-free-risk-report", "cta-no-code-questions"];
+export const events = ["page-view", "cta-free-risk-report", "cta-no-code-questions", "risk-report-submitted"];
 const owners = new Set([
   "50a3a64ac95f7596f5f44c609450f23dc243e6093cf7125f3c4a4c5456a500af",
   "3729c0b775448fa01bec9a774a3eac922decd072345bac7a666c2370cd0c420d",
@@ -39,7 +39,7 @@ function table(label: string, groups: string[], rows: Row[], key?: "day" | "page
     return `<tr><th scope="row">${escapeHtml(group)}</th>${cells.join("")}</tr>`;
   });
   return `<div><table><thead><tr><th>${escapeHtml(label)}</th><th>Page views</th>
-    <th>Free risk report clicks</th><th>No-code question clicks</th></tr></thead>
+    <th>Free risk report clicks</th><th>No-code question clicks</th><th>Risk report submissions</th></tr></thead>
     <tbody>${body.join("")}</tbody></table></div>`;
 }
 

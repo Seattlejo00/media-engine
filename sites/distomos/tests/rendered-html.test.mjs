@@ -84,7 +84,10 @@ test("server-renders the ScriptRunner Cloud page", async () => {
   assert.doesNotMatch(html, /up to 40 scripts/);
   assert.match(html, /5 business days/);
   assert.match(html, /mailto:james@distomostech\.com/);
-  assert.match(html, /<form/);
+  assert.match(html, /<iframe[^>]*data-tally-src="https:\/\/tally\.so\/embed\/8NGRll[^"]*"/);
+  assert.match(html, /id="risk-report"/);
+  assert.match(html, /or email <a[^>]*href="mailto:james@distomostech\.com[^"]*"[^>]*>james@distomostech\.com<\/a>/);
+  assert.doesNotMatch(html, /This form opens your email client/);
   assert.match(html, /Apache-2.0/);
   assert.match(html, />11</);
   assert.match(html, />68</);
