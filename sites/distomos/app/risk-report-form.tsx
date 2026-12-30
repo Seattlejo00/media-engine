@@ -24,7 +24,7 @@ export function RiskReportForm() {
       count ? `Approximate script count: ${count}` : "",
       notes ? `Notes:\n${notes}` : "",
     ].filter((line) => line !== "");
-    const body = ["Please attach up to 5 ScriptRunner for Jira Data Center Groovy scripts.", "", ...details].join("\n");
+    const body = ["Please attach up to 5 exported ScriptRunner for Jira Data Center Groovy scripts. Remove passwords, API tokens, private keys and personal data first.", "", ...details].join("\n");
 
     const href = `mailto:${inquiryEmail}?subject=${encodeURIComponent("ScriptRunner Cloud risk report — 5 scripts")}&body=${encodeURIComponent(body)}`;
     window.location.href = href;

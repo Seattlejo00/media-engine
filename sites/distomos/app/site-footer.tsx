@@ -10,10 +10,10 @@ export function SiteFooter() {
             <i>D</i>
             <span>DISTOMOS</span>
           </Link>
-          <p>Distomos is an engineering studio for small businesses. It ports ScriptRunner scripts to Jira Cloud and tests that they behave the same.</p>
+          <p>Distomos ports ScriptRunner for Jira Data Center scripts to Jira Cloud for Jira admins and Atlassian partners, and tests each port against the original. Distomos is independent of Atlassian and Adaptavist.</p>
         </div>
         <nav aria-label="Footer">
-          <Link href="/scriptrunner-cloud">ScriptRunner Cloud</Link>
+          <Link href="/scriptrunner-cloud">ScriptRunner ports</Link>
           <Link href="/business">Contact</Link>
           <a href={inquiryHref}>{inquiryEmail}</a>
         </nav>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 const links = [
-  { href: "/scriptrunner-cloud", label: "ScriptRunner Cloud" },
+  { href: "/scriptrunner-cloud", label: "ScriptRunner ports" },
   { href: "/#about", label: "About" },
   { href: "/business", label: "Contact" },
 ];
@@ -35,11 +35,11 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link className="nav-cta-mobile" href="/scriptrunner-cloud#risk-report" onClick={() => setOpen(false)}>
-            Free risk report
+            Send 5 scripts
           </Link>
         </nav>
         <Link className="nav-cta" href="/scriptrunner-cloud#risk-report">
-          Free risk report
+          Send 5 scripts
         </Link>
       </div>
     </header>

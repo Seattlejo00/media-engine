@@ -2,17 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
-import { inquiryEmail, inquiryHref } from "../site";
+import { inquiryEmail, inquiryHref, noCodeMailto, otherWorkHref } from "../site";
 
 export const metadata: Metadata = {
   title: "Contact — Distomos",
-  description: "Email Distomos about ScriptRunner Cloud ports or software work.",
+  description: "Email Distomos about porting ScriptRunner for Jira Data Center scripts to Jira Cloud.",
   alternates: { canonical: "/business" },
 };
 
 const inquiryTypes = [
-  ["01", "ScriptRunner Cloud", "Audits and ports of ScriptRunner for Jira Data Center Groovy scripts, with behavior tests. Start with 5 scripts for a free risk report."],
-  ["02", "Software for a small business", "AI tools and custom software. Describe the workflow, the systems involved, and any date that matters."],
+  ["01", "Questions before sending code", "The number of scripts, their types and a line on what each does. No code needed."],
+  ["02", "The free risk report", "Up to 5 exported ScriptRunner scripts, with passwords, tokens and personal data removed. The report comes in 5 business days."],
+  ["03", "A quote for an audit or port", "Your script count and Jira setup. Scope, price and delivery date are set in writing in the quote."],
 ];
 
 export default function Business() {
@@ -24,19 +25,20 @@ export default function Business() {
         <section className="hero shell page-hero">
           <div className="hero-copy">
             <p className="kicker">Contact</p>
-            <h1>Write to Distomos.</h1>
+            <h1>Ask first, or send scripts.</h1>
             <p className="lead">
-              Contact Distomos by email. Include the work you need, the systems involved, and any timing details.
+              For Jira admins and Atlassian partners moving ScriptRunner scripts from Data Center to Jira Cloud.
+              Everything starts by email, and you can ask questions before sending any code.
             </p>
             <div className="hero-actions">
               <a className="button" href={inquiryHref}>{inquiryEmail}</a>
-              <Link className="text-link" href="/scriptrunner-cloud#risk-report">ScriptRunner risk report</Link>
+              <Link className="text-link" href="/scriptrunner-cloud#handling">How your code is handled</Link>
             </div>
           </div>
         </section>
         <section className="shell section" aria-labelledby="business-paths-title">
-          <p className="index">01 / What to write about</p>
-          <h2 id="business-paths-title">Two common reasons to email.</h2>
+          <p className="index">01 / What to include</p>
+          <h2 id="business-paths-title">What to put in the email.</h2>
           <ol className="steps">
             {inquiryTypes.map(([number, title, description]) => (
               <li key={number}>
@@ -48,19 +50,22 @@ export default function Business() {
               </li>
             ))}
           </ol>
+          <ul className="link-row">
+            <li><a href={noCodeMailto}>Email without code</a></li>
+            <li><Link href="/scriptrunner-cloud#risk-report">Send scripts for the risk report</Link></li>
+          </ul>
         </section>
         <section className="band">
           <div className="shell split">
             <div>
-              <p className="index">02 / Start</p>
-              <h2>Send the details you already have.</h2>
+              <p className="index">02 / Other work</p>
+              <h2>Other software work.</h2>
             </div>
             <div className="prose">
               <p>
-                For ScriptRunner work, attach up to 5 scripts if you want the free risk report. For other work, a short
-                description is enough to start.
+                For software work outside ScriptRunner, a short description of what you need is enough to start.
+                Write to <a href={otherWorkHref}>{inquiryEmail}</a>.
               </p>
-              <p><a className="button" href={inquiryHref}>Email {inquiryEmail}</a></p>
             </div>
           </div>
         </section>
