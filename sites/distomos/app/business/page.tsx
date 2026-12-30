@@ -28,7 +28,7 @@ export default function Business() {
             <p className="kicker">Contact</p>
             <h1>Write to Distomos.</h1>
             <p className="lead">
-              Email is the contact path. Include the work you need, the systems involved, and any timing that matters.
+              Contact Distomos by email. Include the work you need, the systems involved, and any timing details.
             </p>
             <div className="hero-actions">
               <a className="button" href={inquiryHref}>{inquiryEmail}</a>
@@ -38,7 +38,7 @@ export default function Business() {
         </section>
         <section className="shell section" aria-labelledby="business-paths-title">
           <p className="index">01 / What to write about</p>
-          <h2 id="business-paths-title">One inbox. Four common reasons.</h2>
+          <h2 id="business-paths-title">Four common reasons to email.</h2>
           <ol className="steps">
             {inquiryTypes.map(([number, title, description]) => (
               <li key={number}>

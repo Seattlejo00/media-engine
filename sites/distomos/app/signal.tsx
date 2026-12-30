@@ -90,7 +90,7 @@ function AudioPlayer({ episode }: { episode: Episode }) {
   const controls = (compact = false) => <>
     <button className="play" onClick={toggle} aria-label={playing ? "Pause episode" : "Play episode"}><PlaybackIcon paused={playing} /></button>
     <div className="player-body">
-      <div className="player-label"><span>{compact ? episode.title : playing ? "PLAYING THE LATEST BRIEFING" : "LISTEN TO THE EPISODE"}</span><small>{formatTime(current)} / {formatTime(duration)}</small></div>
+      <div className="player-label"><span>{compact ? episode.title : playing ? "Playing the latest briefing" : "Listen to the episode"}</span><small>{formatTime(current)} / {formatTime(duration)}</small></div>
       {!compact && <input aria-label="Episode progress" type="range" min="0" max={duration || 1} step="1" value={current} onChange={(event) => {
         const next = Number(event.target.value);
         if (audioRef.current) audioRef.current.currentTime = next;
@@ -112,9 +112,9 @@ function AudioPlayer({ episode }: { episode: Episode }) {
 function Score({ scores }: { scores?: Scores | null }) {
   if (!scores?.overall) return null;
   return <div className="today-score">
-    <div><span>TODAY&apos;S AI SCORE</span><strong>{scores.overall}</strong><small> / 10</small></div>
+    <div><span>Today&apos;s AI score</span><strong>{scores.overall}</strong><small> / 10</small></div>
     <p>{scores.label}</p>
-    <div className="score-actions"><a href="https://contextwindow.distomostech.com/scores/" target="_blank" rel="noopener noreferrer">VIEW SCORE HISTORY ↗</a><a href="https://contextwindow.distomostech.com/about.html#methodology" target="_blank" rel="noopener noreferrer">METHODOLOGY ↗</a></div>
+    <div className="score-actions"><a href="https://contextwindow.distomostech.com/scores/" target="_blank" rel="noopener noreferrer">View score history ↗</a><a href="https://contextwindow.distomostech.com/about.html#methodology" target="_blank" rel="noopener noreferrer">Methodology ↗</a></div>
   </div>;
 }
 
@@ -132,14 +132,14 @@ export function LatestBriefing({ fallback, feedUrl }: { fallback: Episode; feedU
   const destination = `https://contextwindow.distomostech.com/episodes/${episode.date}.html`;
 
   return <div className="daily-card">
-    <div className="card-top"><span><i /> LATEST EPISODE</span><time>{formatDate(episode.date)}</time></div>
+    <div className="card-top"><span><i /> Latest episode</span><time>{formatDate(episode.date)}</time></div>
     <h3>{episode.title}</h3>
-    {episode.podcast_url ? <AudioPlayer episode={episode} /> : <a className="player player-link" href={episode.youtube_url || destination} target="_blank" rel="noopener noreferrer"><span className="play"><PlaybackIcon paused={false} /></span><div className="player-body"><span>WATCH THE EPISODE</span><small>ON YOUTUBE</small></div><b>↗</b></a>}
+    {episode.podcast_url ? <AudioPlayer episode={episode} /> : <a className="player player-link" href={episode.youtube_url || destination} target="_blank" rel="noopener noreferrer"><span className="play"><PlaybackIcon paused={false} /></span><div className="player-body"><span>Watch the episode</span><small>on YouTube</small></div><b>↗</b></a>}
     {topics.length > 0 && <div className="briefing-glance">
-      <span>THREE THINGS TO KNOW</span>
+      <span>Three things to know</span>
       <ol>{topics.map((topic, index) => <li key={`${topic.title}-${index}`}><b>0{index + 1}</b><span>{topic.title}</span></li>)}</ol>
-      {episode.description && <p><b>WHY IT MATTERS</b>{episode.description}</p>}
-      <a href={destination} target="_blank" rel="noopener noreferrer" onClick={() => track("Open briefing", { episode: episode.date })}>READ THE FULL BRIEFING ↗</a>
+      {episode.description && <p><b>Why it matters</b>{episode.description}</p>}
+      <a href={destination} target="_blank" rel="noopener noreferrer" onClick={() => track("Open briefing", { episode: episode.date })}>Read the full briefing ↗</a>
     </div>}
     <Score scores={episode.scores} />
   </div>;

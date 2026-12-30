@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 const faqs = [
   [
     "What is the free offer?",
-    "Send 5 ScriptRunner for Jira Data Center Groovy scripts. Distomos returns a risk report in 5 business days.",
+    "Send 5 ScriptRunner for Jira Data Center Groovy scripts, and Distomos sends back a risk report in 5 business days.",
   ],
   [
     "What did the public demo measure?",
-    "Both runs used 11 scripted fields from a public Apache-2.0 repository and 68 test cases. The mocked run recorded 53 exact matches, 15 documented differences, 0 unexpected results, and caught 5 of 5 deliberately broken ports. The Jira Cloud run on December 30, 2026 recorded 45 exact matches, 23 documented differences, 0 unexpected results, and 0 errors. With the 68 cases, that Cloud run caught 4 of 5 broken ports. After 1 extra case, an issue with 102 transitions, it caught 5 of 5.",
+    "Both runs used 11 scripted fields from a public Apache-2.0 repository and 68 test cases. The mocked run recorded 53 exact matches, 15 documented differences, 0 unexpected results, and caught 5 of 5 deliberately broken ports. The Jira Cloud run on December 30, 2026 recorded 45 exact matches, 23 documented differences, 0 unexpected results, and 0 errors. With the 68 cases, that Cloud run caught 4 of 5 broken ports. Adding 1 extra case (an issue with 102 transitions) brought it to 5 of 5.",
   ],
   [
     "What are the limits of these runs?",
-    "The scripts in these runs are small. Forge custom field value functions run on the Jira issue view, not over REST or JQL. Making those values readable in search needs event-driven recompute, which this test did not build. That is a limit found in this work, and it is listed with the demo results.",
+    "The scripts in these runs are small. Forge custom field value functions run on the Jira issue view, not over REST or JQL. To make those values readable in search you need event-driven recompute, and this test didn't build that.",
   ],
   [
     "Why do the Atlassian dates matter?",
@@ -31,11 +31,11 @@ const faqs = [
   ],
   [
     "Does a documented difference mean the port failed?",
-    "A documented difference is a recorded change between the original result and the port. An unexpected result is a mismatch the tests did not account for. The public demo recorded none of those.",
+    "A documented difference is a recorded change between the original's result and the port's. Unexpected results are the ones treated as defects: mismatches the tests didn't account for. The public demo recorded none of those.",
   ],
   [
     "What do the prices cover?",
-    "$950 audits up to 50 scripts. The starter port is $3,500 for up to 5 scripts. The standard port is $6,000 for up to 10 scripts and includes event-driven recompute so values stay current in search and filters. More than 10 scripts is a custom quote.",
+    "The audit is $950 for up to 50 scripts. The starter port is $3,500 for up to 5 scripts. The standard port is $6,000 for up to 10 scripts and includes event-driven recompute so values stay current in search and filters. More than 10 scripts is a custom quote.",
   ],
   [
     "How do I send scripts?",
@@ -52,7 +52,7 @@ export default function ScriptRunnerCloudPage() {
         <section className="hero shell page-hero">
           <div className="hero-copy">
             <p className="kicker">ScriptRunner for Jira · Data Center to Cloud</p>
-            <h1>Move Groovy scripts to Cloud with tests that compare behavior.</h1>
+            <h1>Move your Groovy scripts to Cloud, with tests that check they behave the same.</h1>
             <p className="lead">
               Distomos ports ScriptRunner for Jira Data Center scripts to Jira Cloud and Forge. Each port is checked
               against the original with behavior tests.
@@ -71,13 +71,11 @@ export default function ScriptRunnerCloudPage() {
           <div className="shell split">
             <div>
               <p className="index">01 / Problem</p>
-              <h2>Cloud is a different runtime.</h2>
+              <h2>Cloud doesn&apos;t run scripts the way Data Center does.</h2>
             </div>
             <div className="prose">
               <p>
-                ScriptRunner Groovy on Data Center can call the Data Center Java API, read local configuration, and rely
-                on Server or Data Center app behavior. Jira Cloud does not run that environment. Forge apps use a
-                different API surface, different permissions, and different limits.
+                On Data Center, ScriptRunner Groovy can call the Data Center Java API, read local configuration, and rely on Server or Data Center app behavior. Jira Cloud doesn&apos;t run that environment, and Forge apps have their own APIs, permissions, and limits.
               </p>
               <p>
                 A rewrite that “looks right” can still change field values, skip a condition, or fail on an edge case.
@@ -89,7 +87,7 @@ export default function ScriptRunnerCloudPage() {
 
         <section className="shell section" id="method">
           <p className="index">02 / Method</p>
-          <h2>Behavior tests, not a visual check.</h2>
+          <h2>Behavior tests for each port.</h2>
           <ol className="steps">
             <li>
               <span>01</span>
@@ -116,7 +114,7 @@ export default function ScriptRunnerCloudPage() {
               <span>04</span>
               <div>
                 <h3>Break the port on purpose</h3>
-                <p>The harness is also checked with deliberately broken ports, so a silent mismatch is less likely to pass.</p>
+                <p>Deliberately broken ports go through the test harness too, so a silent mismatch is less likely to get past it.</p>
               </div>
             </li>
           </ol>
@@ -125,10 +123,9 @@ export default function ScriptRunnerCloudPage() {
         <section className="band" id="demo">
           <div className="shell">
             <p className="index">03 / Demo results</p>
-            <h2>Public repository. Counted outcomes.</h2>
+            <h2>Test results from a public repository.</h2>
             <p className="section-lead">
-              Both runs used 11 scripted fields from a public Apache-2.0 repository and the same 68 cases.
-              No client names, logos, or testimonials are listed here because none are published.
+              Both runs used 11 scripted fields from a public Apache-2.0 repository and the same 68 cases. There are no client names, logos, or testimonials here because none have been published.
             </p>
             <div className="run-compare">
               <article className="run-card">
@@ -145,7 +142,7 @@ export default function ScriptRunnerCloudPage() {
                   <div><dt>Broken ports, plus 1 case</dt><dd>5 of 5</dd></div>
                 </dl>
                 <ul className="plain-list">
-                  <li>9 of the 23 documented differences are the same differences as the mocked demo.</li>
+                  <li>9 of the 23 documented differences also showed up in the mocked demo.</li>
                   <li>14 are inputs that Jira Cloud stores differently: datetime custom fields keep only minutes, and comment and changelog timestamps cannot be backdated.</li>
                   <li>For all 14, rerunning the original Groovy on the data Jira actually stored matched the Forge port.</li>
                   <li>The extra case used to catch the fifth broken port was an issue with 102 transitions.</li>
@@ -162,7 +159,7 @@ export default function ScriptRunnerCloudPage() {
                   <div><dt>Unexpected results</dt><dd>0</dd></div>
                   <div><dt>Broken ports caught</dt><dd>5 of 5</dd></div>
                 </dl>
-                <p>This earlier run used mocked Jira. It is kept here so the Cloud numbers can be compared with it.</p>
+                <p>This earlier run used mocked Jira. It&apos;s here for comparison with the Cloud numbers.</p>
               </article>
             </div>
             <div className="limit-box" id="limits">
@@ -181,7 +178,7 @@ export default function ScriptRunnerCloudPage() {
 
         <section className="shell section" id="pricing">
           <p className="index">04 / Pricing</p>
-          <h2>Audit first, or port a bounded set.</h2>
+          <h2>Start with an audit, or port a set number of scripts.</h2>
           <div className="price-grid">
             <article>
               <p className="price-kicker">Audit</p>
@@ -209,7 +206,7 @@ export default function ScriptRunnerCloudPage() {
         <section className="band" id="faq">
           <div className="shell">
             <p className="index">05 / FAQ</p>
-            <h2>Direct answers.</h2>
+            <h2>Common questions.</h2>
             <div className="faq-list">
               {faqs.map(([question, answer]) => (
                 <details key={question}>
@@ -223,10 +220,9 @@ export default function ScriptRunnerCloudPage() {
 
         <section className="shell section" id="risk-report">
           <p className="index">06 / Free risk report</p>
-          <h2>Send 5 scripts. Get a risk report in 5 business days.</h2>
+          <h2>Send 5 scripts and get a risk report in 5 business days.</h2>
           <p className="section-lead">
-            Email the scripts to <a href={riskReportMailto}>{inquiryEmail}</a>, or fill in the form. The form opens your
-            email client. Attach the scripts before you send.
+            Email the scripts to <a href={riskReportMailto}>{inquiryEmail}</a>, or fill in the form, which opens your email client. Attach the scripts before you send.
           </p>
           <RiskReportForm />
           <p className="back-home"><Link href="/">Back to the Distomos homepage</Link></p>

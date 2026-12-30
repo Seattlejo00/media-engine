@@ -14,10 +14,9 @@ export default function Home() {
         <section className="hero shell">
           <div className="hero-copy">
             <p className="kicker">Engineering studio · ScriptRunner Cloud</p>
-            <h1>Port ScriptRunner scripts to Jira Cloud, and test that each port still behaves the same.</h1>
+            <h1>Port your ScriptRunner scripts to Jira Cloud and test that they still work the same way.</h1>
             <p className="lead">
-              Distomos builds AI tools and software for small businesses. The current offer is a measured port of
-              ScriptRunner for Jira Data Center Groovy scripts to Jira Cloud and Forge.
+              Distomos builds AI tools and software for small businesses. The current offer is porting ScriptRunner for Jira Data Center Groovy scripts to Jira Cloud and Forge, with tests that compare each port to the original.
             </p>
             <p className="dates">
               Connect end of support is January 31, 2027. Atlassian Data Center reaches end of life on March 28, 2029.
@@ -28,7 +27,7 @@ export default function Home() {
             </div>
           </div>
           <aside className="hero-panel" aria-labelledby="demo-snapshot-title">
-            <p className="index" id="demo-snapshot-title">Public demo snapshot</p>
+            <p className="index" id="demo-snapshot-title">Public demo results</p>
             <p className="price-kicker" id="cloud-run-title">Jira Cloud run · Dec 30, 2026</p>
             <dl className="stat-grid">
               <div><dt>Exact matches</dt><dd>45</dd></div>
@@ -43,10 +42,7 @@ export default function Home() {
               5 of 5 broken ports caught.
             </p>
             <p className="limit-note">
-              Both runs used a public Apache-2.0 repository. The Cloud run was on a Jira Cloud developer site.
-              Of the 23 Cloud differences, 9 match the mocked demo and 14 come from how Jira Cloud stores some inputs.
-              The scripts are small. Forge field values show on the issue view, not in REST or JQL, unless search is
-              updated by a separate recompute. <Link href="/scriptrunner-cloud#demo">Full results and limits</Link>
+              Both runs used a public Apache-2.0 repository, and the Cloud run was on a Jira Cloud developer site. Of the 23 Cloud differences, 9 match the mocked demo and 14 come from how Jira Cloud stores some inputs. The scripts are small. Forge field values show on the issue view but not in REST or JQL, unless a separate recompute updates search. <Link href="/scriptrunner-cloud#demo">Full results and limits</Link>
             </p>
           </aside>
         </section>
@@ -55,17 +51,14 @@ export default function Home() {
           <div className="shell split">
             <div>
               <p className="index">01 / The problem</p>
-              <h2>Data Center Groovy does not run as-is on Cloud.</h2>
+              <h2>Data Center Groovy doesn&apos;t run as-is on Cloud.</h2>
             </div>
             <div className="prose">
               <p>
-                ScriptRunner on Jira Data Center can run Groovy against the Data Center Java API. Jira Cloud uses a different
-                app model. A script that works on Data Center can fail, change behavior, or become unmaintainable after a move
-                to Cloud and Forge.
+                ScriptRunner on Jira Data Center can run Groovy against the Data Center Java API, but Jira Cloud uses a different app model. After a move to Cloud and Forge, a script that worked on Data Center can fail, change behavior, or become unmaintainable.
               </p>
               <p>
-                Distomos ports those scripts and writes behavior tests that compare the original result with the port.
-                Differences are listed. Unexpected mismatches are treated as defects.
+                Distomos ports those scripts and writes behavior tests that compare the original result with the port, listing the differences and treating unexpected mismatches as defects.
               </p>
             </div>
           </div>
@@ -73,7 +66,7 @@ export default function Home() {
 
         <section className="shell section" id="method">
           <p className="index">02 / Method</p>
-          <h2>Port the script. Then prove the behavior.</h2>
+          <h2>Port the script, then test that it behaves the same.</h2>
           <ol className="steps">
             <li>
               <span>01</span>
@@ -109,7 +102,7 @@ export default function Home() {
         <section className="band" id="pricing">
           <div className="shell">
             <p className="index">03 / Pricing</p>
-            <h2>Fixed scopes. Written results.</h2>
+            <h2>Fixed scopes and written results.</h2>
             <div className="price-grid">
               <article>
                 <p className="price-kicker">Audit</p>
@@ -133,7 +126,7 @@ export default function Home() {
               </article>
             </div>
             <p className="free-offer">
-              Free start: send 5 scripts and get a risk report in 5 business days.
+              To start for free, send 5 scripts. You&apos;ll get a risk report in 5 business days.
               {" "}
               <a href={riskReportMailto}>Email the scripts</a>
               {" · "}
@@ -144,14 +137,13 @@ export default function Home() {
 
         <section className="shell section" id="work">
           <p className="index">04 / Other work</p>
-          <h2>Existing products stay on the site.</h2>
+          <h2>Other Distomos projects.</h2>
           <div className="work-grid">
             <article className="work-card">
               <p className="price-kicker">In development</p>
               <h3>Monday Numbers</h3>
               <p>
-                A planned Monday email for home-service companies: crew commissions, bonuses, and piece-rate pay, with the
-                math shown. It calculates earnings. It does not run payroll or move money. The waitlist is open.
+                A planned Monday email for home-service companies that works out crew commissions, bonuses, and piece-rate pay, with the math shown. It calculates earnings but doesn&apos;t run payroll or move money. The waitlist is open.
               </p>
               <a className="text-link" href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers product page</a>
             </article>
@@ -159,9 +151,7 @@ export default function Home() {
               <p className="price-kicker">Daily briefing</p>
               <h3>The Context Window</h3>
               <p>
-                Distomos publishes The Context Window, a daily briefing on what changed in AI and why it matters.
-                Audio, video, sources, and transcripts stay on the publication site. The card below is the latest
-                episode stored on this site.
+                Distomos also publishes The Context Window, a daily briefing on what changed in AI and why it matters. Audio, video, sources, and transcripts are on the publication site. The card below shows the most recent episode saved on this site.
               </p>
               <div className="inline-links">
                 <a className="text-link" href={contextWindowUrl} target="_blank" rel="noopener noreferrer">Open the publication</a>
@@ -180,12 +170,12 @@ export default function Home() {
           <h2>A one-person engineering studio.</h2>
           <div className="prose">
             <p>
-              Distomos LLC builds software for small businesses. James does the engineering. Contact is by email at
+              Distomos LLC builds software for small businesses. I&apos;m James, and I do the engineering. You can email me at
               {" "}
               <a href="mailto:james@distomostech.com">james@distomostech.com</a>.
             </p>
             <p>
-              The studio is in Denver, Colorado. There is no sales call required to start the ScriptRunner risk report.
+              The studio is in Denver, Colorado. You don&apos;t need a sales call to start the ScriptRunner risk report.
             </p>
           </div>
         </section>

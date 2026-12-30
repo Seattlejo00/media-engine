@@ -21,7 +21,7 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<title>Distomos — ScriptRunner Cloud ports and software for small businesses<\/title>/i);
-  assert.match(html, /Port ScriptRunner scripts to Jira Cloud/);
+  assert.match(html, /Port your ScriptRunner scripts to Jira Cloud and test that they still work the same way\./);
   assert.match(html, /January 31, 2027/);
   assert.match(html, /March 28, 2029/);
   assert.match(html, /href="\/scriptrunner-cloud"/);
@@ -32,7 +32,7 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.doesNotMatch(html, /\$11,000/);
   assert.match(html, /Monday Numbers/);
   assert.match(html, /https:\/\/monday\.distomostech\.com/);
-  assert.match(html, /does not run payroll/);
+  assert.match(html, /It calculates earnings but doesn(?:&#x27;|')t run payroll or move money\./);
   const episode = JSON.parse(await readFile(new URL("../app/latest-episode.json", import.meta.url), "utf8"));
   assert.ok(html.includes(episode.title));
   assert.match(html, /https:\/\/contextwindow\.distomostech\.com/);
@@ -44,7 +44,7 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(html, /Jira Cloud run/);
   assert.match(html, /Mocked run/);
   assert.match(html, /53 exact matches, 15 documented differences, 0 unexpected results/);
-  assert.match(html, /not in REST or JQL/);
+  assert.match(html, /Forge field values show on the issue view but not in REST or JQL, unless a separate recompute updates search\./);
   assert.match(html, />45</);
   assert.match(html, />23</);
   assert.match(html, /4 of 5/);
