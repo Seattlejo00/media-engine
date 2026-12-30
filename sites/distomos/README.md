@@ -2,8 +2,7 @@
 
 The Distomos engineering-studio site, built with
 [vinext](https://github.com/cloudflare/vinext) and React. The homepage leads
-with ScriptRunner Cloud ports, keeps Monday Numbers,
-and is configured as an OpenAI Sites project.
+with ScriptRunner Cloud ports and is configured as an OpenAI Sites project.
 
 Read [`AGENTS.md`](AGENTS.md) before changing the app or hosting configuration.
 Repository-wide architecture and conventions live in

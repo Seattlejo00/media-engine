@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { inquiryEmail, inquiryHref, mondayUrl } from "./site";
+import { inquiryEmail, inquiryHref } from "./site";
 
 export function SiteFooter() {
   return (
@@ -14,7 +14,6 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer">
           <Link href="/scriptrunner-cloud">ScriptRunner Cloud</Link>
-          <a href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers</a>
           <Link href="/business">Contact</Link>
           <a href={inquiryHref}>{inquiryEmail}</a>
         </nav>

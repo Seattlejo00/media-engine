@@ -30,9 +30,7 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(html, /\$6,000/);
   assert.match(html, /Custom quote/);
   assert.doesNotMatch(html, /\$11,000/);
-  assert.match(html, /Monday Numbers/);
-  assert.match(html, /https:\/\/monday\.distomostech\.com/);
-  assert.match(html, /It calculates earnings but doesn(?:&#x27;|')t run payroll or move money\./);
+  assert.doesNotMatch(html, /Monday Numbers|monday\.distomostech\.com|Other Distomos projects|href="\/#work"/i);
   assert.doesNotMatch(html, /Context Window|contextwindow\.distomostech\.com|open\.spotify\.com|youtube\.com\/@TheContextWindow/i);
   assert.match(html, /href="\/business"/);
   assert.match(html, /james@distomostech\.com/);
@@ -70,6 +68,7 @@ test("server-renders the ScriptRunner Cloud page", async () => {
   assert.match(html, /Limits found in this test/);
   assert.match(html, /Issue view is not the same as search/);
   assert.match(html, /scripts in these runs are small/);
+  assert.doesNotMatch(html, /Monday Numbers|monday\.distomostech\.com/i);
   assert.doesNotMatch(html, /real Jira Cloud test is in progress/);
   assert.doesNotMatch(html, /Tested against mocked Jira so far/);
   assert.match(html, /\$950/);
@@ -99,9 +98,8 @@ test("server-renders the contact page", async () => {
   assert.match(html, /Contact — Distomos/);
   assert.match(html, /mailto:james@distomostech\.com/);
   assert.match(html, /ScriptRunner Cloud/);
-  assert.match(html, /Monday Numbers/);
-  assert.match(html, /https:\/\/monday\.distomostech\.com/);
-  assert.match(html, /Three common reasons to email/);
+  assert.match(html, /Two common reasons to email/);
+  assert.doesNotMatch(html, /Monday Numbers|monday\.distomostech\.com/i);
   assert.doesNotMatch(html, /Context Window|contextwindow\.distomostech\.com/i);
   assert.doesNotMatch(html, /Jobber|\$412/);
   assert.doesNotMatch(html, personalDetailPattern);
@@ -112,7 +110,7 @@ test("ships the required imagery and site metadata", async () => {
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
   ]);
-  assert.doesNotMatch(page, /latest-episode|Context Window|contextwindow/i);
+  assert.doesNotMatch(page, /latest-episode|Context Window|contextwindow|Monday Numbers|mondayUrl/i);
   assert.match(layout, /metadataBase: new URL\("https:\/\/distomostech\.com"\)/);
   await access(new URL("../public/og.png", import.meta.url));
   await access(new URL("../public/favicon.svg", import.meta.url));

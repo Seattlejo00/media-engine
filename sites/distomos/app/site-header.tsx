@@ -5,7 +5,6 @@ import { useState } from "react";
 
 const links = [
   { href: "/scriptrunner-cloud", label: "ScriptRunner Cloud" },
-  { href: "/#work", label: "Work" },
   { href: "/#about", label: "About" },
   { href: "/business", label: "Contact" },
 ];

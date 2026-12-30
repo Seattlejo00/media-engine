@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-import { mondayUrl, riskReportMailto } from "./site";
+import { riskReportMailto } from "./site";
 
 export default function Home() {
   return (
@@ -133,23 +133,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="shell section" id="work">
-          <p className="index">04 / Other work</p>
-          <h2>Other Distomos projects.</h2>
-          <div className="work-grid">
-            <article className="work-card">
-              <p className="price-kicker">In development</p>
-              <h3>Monday Numbers</h3>
-              <p>
-                A planned Monday email for home-service companies that works out crew commissions, bonuses, and piece-rate pay, with the math shown. It calculates earnings but doesn&apos;t run payroll or move money. The waitlist is open.
-              </p>
-              <a className="text-link" href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers product page</a>
-            </article>
-          </div>
-        </section>
-
         <section className="shell section about" id="about">
-          <p className="index">05 / About</p>
+          <p className="index">04 / About</p>
           <h2>A one-person engineering studio.</h2>
           <div className="prose">
             <p>

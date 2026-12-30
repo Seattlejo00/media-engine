@@ -130,14 +130,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03e
 h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.05; margin: 0 0 20px; }
 h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0 0 20px; }
 h3 { font-size: 24px; margin: 0 0 8px; }
-.lead, .section-lead, .prose p, .dates, .limit-note, .work-card p, .price-grid p, .faq-list p, .about p {
+.lead, .section-lead, .prose p, .dates, .limit-note, .price-grid p, .faq-list p, .about p {
   color: var(--muted);
   font-size: 18px;
   line-height: 1.6;
 }
 .lead { max-width: 42rem; margin: 0 0 16px; }
 .dates { margin: 0 0 24px; color: var(--ink); }
-.hero-actions, .inline-links, .form-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.hero-actions, .form-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .button {
   display: inline-flex;
   align-items: center;
@@ -153,7 +153,7 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 .button:hover, .button:focus-visible { background: var(--accent-ink); }
 .text-link { color: var(--accent-ink); display: inline-flex; align-items: center; min-height: 44px; }
 
-.hero-panel, .work-card, .price-grid article, .limit-box, .risk-form {
+.hero-panel, .price-grid article, .limit-box, .risk-form {
   background: var(--card);
   border: 1px solid var(--line);
   padding: 22px;
@@ -188,12 +188,11 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 .steps span { color: var(--accent); font-family: var(--mono); font-size: 13px; padding-top: 6px; }
 .steps p { margin: 0; color: var(--muted); }
 
-.price-grid, .work-grid { display: grid; gap: 16px; margin-top: 24px; }
+.price-grid { display: grid; gap: 16px; margin-top: 24px; }
 .price { font-family: var(--serif); font-size: 40px; margin: 0 0 8px; color: var(--ink); }
 .price-grid .price { font-size: clamp(28px, 2.4vw, 36px); white-space: nowrap; }
 .free-offer { margin-top: 24px; }
 .free-offer a, .back-home a, .prose a, .section-lead a { display: inline-flex; align-items: center; min-height: 44px; }
-.work-card .text-link { display: inline-block; margin-top: 8px; }
 
 .demo-stats { margin: 28px 0; }
 .run-stack, .run-compare { display: grid; gap: 18px; }
@@ -272,7 +271,6 @@ h3 { font-size: 24px; margin: 0 0 8px; }
   .page-hero { grid-template-columns: 1fr; }
   .split { grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
   .price-grid { grid-template-columns: repeat(2, 1fr); }
-  .work-grid { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr 1fr; }
   .form-grid .full { grid-column: 1 / -1; }
   .footer-grid { grid-template-columns: 1.2fr 1fr; }
