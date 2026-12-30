@@ -19,11 +19,11 @@ const faqs = [
   ],
   [
     "What did the public demo measure?",
-    "Eleven scripted fields from a public Apache-2.0 repository. Sixty-eight test cases produced 53 exact matches, 15 documented differences, and 0 unexpected results. The test harness caught 5 of 5 deliberately broken ports.",
+    "Both runs used 11 scripted fields from a public Apache-2.0 repository and 68 test cases. The mocked run recorded 53 exact matches, 15 documented differences, 0 unexpected results, and caught 5 of 5 deliberately broken ports. The Jira Cloud run on December 30, 2026 recorded 45 exact matches, 23 documented differences, 0 unexpected results, and 0 errors. With the 68 cases, that Cloud run caught 4 of 5 broken ports. After 1 extra case, an issue with 102 transitions, it caught 5 of 5.",
   ],
   [
-    "What are the limits of that demo?",
-    "The demo was tested against mocked Jira. A real Jira Cloud test is in progress. The scripts in the demo are small.",
+    "What are the limits of these runs?",
+    "The scripts in these runs are small. Forge custom field value functions run on the Jira issue view, not over REST or JQL. Making those values readable in search needs event-driven recompute, which this test did not build. That is a limit found in this work, and it is listed with the demo results.",
   ],
   [
     "Why do the Atlassian dates matter?",
@@ -127,23 +127,53 @@ export default function ScriptRunnerCloudPage() {
             <p className="index">03 / Demo results</p>
             <h2>Public repository. Counted outcomes.</h2>
             <p className="section-lead">
-              The demo used 11 scripted fields from a public Apache-2.0 repository. These are the recorded results.
+              Both runs used 11 scripted fields from a public Apache-2.0 repository and the same 68 cases.
               No client names, logos, or testimonials are listed here because none are published.
             </p>
-            <dl className="stat-grid demo-stats">
-              <div><dt>Scripted fields</dt><dd>11</dd></div>
-              <div><dt>Test cases</dt><dd>68</dd></div>
-              <div><dt>Exact matches</dt><dd>53</dd></div>
-              <div><dt>Documented differences</dt><dd>15</dd></div>
-              <div><dt>Unexpected results</dt><dd>0</dd></div>
-              <div><dt>Broken ports caught</dt><dd>5 of 5</dd></div>
-            </dl>
-            <div className="limit-box">
-              <h3>Limits</h3>
+            <div className="run-compare">
+              <article className="run-card">
+                <p className="price-kicker">Jira Cloud run · Dec 30, 2026</p>
+                <h3>Jira Cloud developer site</h3>
+                <dl className="stat-grid">
+                  <div><dt>Scripted fields</dt><dd>11</dd></div>
+                  <div><dt>Test cases</dt><dd>68</dd></div>
+                  <div><dt>Exact matches</dt><dd>45</dd></div>
+                  <div><dt>Documented differences</dt><dd>23</dd></div>
+                  <div><dt>Unexpected results</dt><dd>0</dd></div>
+                  <div><dt>Errors</dt><dd>0</dd></div>
+                  <div><dt>Broken ports, 68 cases</dt><dd>4 of 5</dd></div>
+                  <div><dt>Broken ports, plus 1 case</dt><dd>5 of 5</dd></div>
+                </dl>
+                <ul className="plain-list">
+                  <li>9 of the 23 documented differences are the same differences as the mocked demo.</li>
+                  <li>14 are inputs that Jira Cloud stores differently: datetime custom fields keep only minutes, and comment and changelog timestamps cannot be backdated.</li>
+                  <li>For all 14, rerunning the original Groovy on the data Jira actually stored matched the Forge port.</li>
+                  <li>The extra case used to catch the fifth broken port was an issue with 102 transitions.</li>
+                </ul>
+              </article>
+              <article className="run-card">
+                <p className="price-kicker">Mocked run</p>
+                <h3>Earlier mocked Jira run</h3>
+                <dl className="stat-grid">
+                  <div><dt>Scripted fields</dt><dd>11</dd></div>
+                  <div><dt>Test cases</dt><dd>68</dd></div>
+                  <div><dt>Exact matches</dt><dd>53</dd></div>
+                  <div><dt>Documented differences</dt><dd>15</dd></div>
+                  <div><dt>Unexpected results</dt><dd>0</dd></div>
+                  <div><dt>Broken ports caught</dt><dd>5 of 5</dd></div>
+                </dl>
+                <p>This earlier run used mocked Jira. It is kept here so the Cloud numbers can be compared with it.</p>
+              </article>
+            </div>
+            <div className="limit-box" id="limits">
+              <p className="price-kicker">Limits found in this test</p>
+              <h3>Issue view is not the same as search.</h3>
               <ul>
-                <li>Tested against mocked Jira so far.</li>
-                <li>A real Jira Cloud test is in progress.</li>
-                <li>The scripts in this demo are small.</li>
+                <li>The scripts in these runs are small.</li>
+                <li>
+                  Forge custom field value functions run on the Jira issue view, not over REST or JQL. Making those
+                  values readable in search needs event-driven recompute, which this test did not build.
+                </li>
               </ul>
             </div>
           </div>

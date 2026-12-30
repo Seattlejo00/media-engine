@@ -29,17 +29,24 @@ export default function Home() {
           </div>
           <aside className="hero-panel" aria-labelledby="demo-snapshot-title">
             <p className="index" id="demo-snapshot-title">Public demo snapshot</p>
+            <p className="price-kicker" id="cloud-run-title">Jira Cloud run · Dec 30, 2026</p>
             <dl className="stat-grid">
-              <div><dt>Scripted fields</dt><dd>11</dd></div>
-              <div><dt>Test cases</dt><dd>68</dd></div>
-              <div><dt>Exact matches</dt><dd>53</dd></div>
-              <div><dt>Documented differences</dt><dd>15</dd></div>
+              <div><dt>Exact matches</dt><dd>45</dd></div>
+              <div><dt>Documented differences</dt><dd>23</dd></div>
               <div><dt>Unexpected results</dt><dd>0</dd></div>
-              <div><dt>Broken ports caught</dt><dd>5 of 5</dd></div>
+              <div><dt>Errors</dt><dd>0</dd></div>
+              <div><dt>Broken ports, 68 cases</dt><dd>4 of 5</dd></div>
+              <div><dt>Broken ports, plus 1 case</dt><dd>5 of 5</dd></div>
             </dl>
+            <p className="mocked-line">
+              Mocked run, same 11 fields and 68 cases: 53 exact matches, 15 documented differences, 0 unexpected results,
+              5 of 5 broken ports caught.
+            </p>
             <p className="limit-note">
-              Source: a public Apache-2.0 repository. Tested against mocked Jira so far. A real Jira Cloud test is in progress.
-              The scripts in this demo are small.
+              Both runs used a public Apache-2.0 repository. The Cloud run was on a Jira Cloud developer site.
+              Of the 23 Cloud differences, 9 match the mocked demo and 14 come from how Jira Cloud stores some inputs.
+              The scripts are small. Forge field values show on the issue view, not in REST or JQL, unless search is
+              updated by a separate recompute. <Link href="/scriptrunner-cloud#demo">Full results and limits</Link>
             </p>
           </aside>
         </section>
