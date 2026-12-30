@@ -33,13 +33,8 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(html, /Monday Numbers/);
   assert.match(html, /https:\/\/monday\.distomostech\.com/);
   assert.match(html, /It calculates earnings but doesn(?:&#x27;|')t run payroll or move money\./);
-  const episode = JSON.parse(await readFile(new URL("../app/latest-episode.json", import.meta.url), "utf8"));
-  assert.ok(html.includes(episode.title));
-  assert.match(html, /https:\/\/contextwindow\.distomostech\.com/);
-  assert.match(html, /https:\/\/open\.spotify\.com\/show\/033OoZlyZBlEwCd6kmNdpT/);
-  assert.match(html, /https:\/\/www\.youtube\.com\/@TheContextWindow-q1z/);
+  assert.doesNotMatch(html, /Context Window|contextwindow\.distomostech\.com|open\.spotify\.com|youtube\.com\/@TheContextWindow/i);
   assert.match(html, /href="\/business"/);
-  assert.match(html, /class="playback-icon"/);
   assert.match(html, /james@distomostech\.com/);
   assert.match(html, /Jira Cloud run/);
   assert.match(html, /Mocked run/);
@@ -106,21 +101,18 @@ test("server-renders the contact page", async () => {
   assert.match(html, /ScriptRunner Cloud/);
   assert.match(html, /Monday Numbers/);
   assert.match(html, /https:\/\/monday\.distomostech\.com/);
-  assert.match(html, /The Context Window/);
+  assert.match(html, /Three common reasons to email/);
+  assert.doesNotMatch(html, /Context Window|contextwindow\.distomostech\.com/i);
   assert.doesNotMatch(html, /Jobber|\$412/);
   assert.doesNotMatch(html, personalDetailPattern);
 });
 
-test("ships the required imagery and pipeline-owned episode data", async () => {
-  const [page, latest, layout] = await Promise.all([
+test("ships the required imagery and site metadata", async () => {
+  const [page, layout] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/latest-episode.json", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
   ]);
-  const episode = JSON.parse(latest);
-  assert.match(page, /from "\.\/latest-episode\.json"/);
-  assert.match(episode.date, /^\d{4}-\d{2}-\d{2}$/);
-  assert.match(episode.youtube_url, /^https:\/\/youtube\.com\/watch\?v=/);
+  assert.doesNotMatch(page, /latest-episode|Context Window|contextwindow/i);
   assert.match(layout, /metadataBase: new URL\("https:\/\/distomostech\.com"\)/);
   await access(new URL("../public/og.png", import.meta.url));
   await access(new URL("../public/favicon.svg", import.meta.url));

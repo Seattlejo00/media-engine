@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { LatestBriefing } from "./signal";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-import latest from "./latest-episode.json";
-import { contextWindowUrl, mondayUrl, riskReportMailto, spotifyUrl, youtubeUrl } from "./site";
+import { mondayUrl, riskReportMailto } from "./site";
 
 export default function Home() {
   return (
@@ -147,21 +145,6 @@ export default function Home() {
               </p>
               <a className="text-link" href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers product page</a>
             </article>
-            <article className="work-card">
-              <p className="price-kicker">Daily briefing</p>
-              <h3>The Context Window</h3>
-              <p>
-                Distomos also publishes The Context Window, a daily briefing on what changed in AI and why it matters. Audio, video, sources, and transcripts are on the publication site. The card below shows the most recent episode saved on this site.
-              </p>
-              <div className="inline-links">
-                <a className="text-link" href={contextWindowUrl} target="_blank" rel="noopener noreferrer">Open the publication</a>
-                <a className="text-link" href={spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a>
-                <a className="text-link" href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
-              </div>
-            </article>
-          </div>
-          <div className="briefing-wrap">
-            <LatestBriefing fallback={latest} feedUrl={`${contextWindowUrl}/static/articles.json`} />
           </div>
         </section>
 
