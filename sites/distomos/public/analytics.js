@@ -39,6 +39,10 @@
     };
   }
   window.addEventListener("popstate", view);
+  window.addEventListener("distomos:navigation", view);
+  if (window.navigation && typeof window.navigation.addEventListener === "function") {
+    window.navigation.addEventListener("currententrychange", view);
+  }
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) lastPath = undefined;
     view();

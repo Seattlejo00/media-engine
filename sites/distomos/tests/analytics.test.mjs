@@ -75,6 +75,11 @@ test("script deduplicates navigation and captures both CTA click types", async (
   history.replaceState();
   location.pathname = "/scriptrunner-cloud";
   handlers.popstate();
+  location.pathname = "/business";
+  handlers["distomos:navigation"]();
+  handlers["distomos:navigation"]();
+  location.pathname = "/scriptrunner-cloud";
+  handlers["distomos:navigation"]();
   const click = (type, button, textContent) =>
     handlers[type]({ type, button, target: { closest: () => ({ textContent }) } });
   click("click", 0, " Get a free 5-script risk report ");
@@ -90,6 +95,7 @@ test("script deduplicates navigation and captures both CTA click types", async (
     return [event, page];
   }), [
     ["page-view", "/"], ["page-view", "/business"], ["page-view", "/scriptrunner-cloud"],
+    ["page-view", "/business"], ["page-view", "/scriptrunner-cloud"],
     ["cta-free-risk-report", "/scriptrunner-cloud"], ["cta-no-code-questions", "/scriptrunner-cloud"],
   ]);
 });

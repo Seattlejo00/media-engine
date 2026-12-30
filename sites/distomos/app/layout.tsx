@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AnalyticsNavigation } from "./analytics-navigation";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://distomostech.com"),
@@ -31,6 +32,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <AnalyticsNavigation />
         <script src="/analytics.js" defer />
       </body>
     </html>
