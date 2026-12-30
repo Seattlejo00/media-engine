@@ -34,7 +34,8 @@ export default function Home() {
               11 scripted fields from a
               {" "}
               <a href={sourceRepoUrl}>public Apache-2.0 repository</a>, ported to Forge and checked with 68 test
-              cases on a Jira Cloud developer site. No case ended in an error.
+              cases on a Jira Cloud developer site. The original Groovy ran unmodified against a mocked Data Center
+              API, not a live Data Center instance. No case produced an unexpected result.
             </p>
             <p className="panel-note">
               An exact match means the port returned the same value as the original Groovy. A documented difference

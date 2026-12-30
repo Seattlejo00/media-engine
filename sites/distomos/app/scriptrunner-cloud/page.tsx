@@ -96,7 +96,9 @@ export default function ScriptRunnerCloudPage() {
               The originals are 11 ScriptRunner scripted fields from
               {" "}
               <a href={sourceRepoUrl}>Atlassian1989/scriptrunner-scriptedfields</a>, a public Apache-2.0 repository.
-              I ported them to a Forge app and ran 68 test cases. The port and test harness are not public; one field
+              I ported them to a Forge app and ran 68 test cases. The port ran on a Jira Cloud developer site, and the
+              original Groovy ran unmodified against a mocked Data Center API, not a live Data Center instance. The
+              port and test harness are not public; one field
               is shown in full <a href="#example">below</a>.
             </p>
             <figure className="run-figure">
@@ -115,7 +117,7 @@ export default function ScriptRunnerCloudPage() {
                   <tr><th scope="row">Exact matches</th><td>45</td><td>53</td></tr>
                   <tr><th scope="row">Documented differences</th><td>23</td><td>15</td></tr>
                   <tr><th scope="row">Unexpected results</th><td>0</td><td>0</td></tr>
-                  <tr><th scope="row">Errors</th><td>0</td><td>0</td></tr>
+                  <tr><th scope="row">Port errors</th><td>0</td><td>0</td></tr>
                   <tr>
                     <th scope="row">Broken ports caught</th>
                     <td>4 of 5<span className="run-sub">5 of 5 with the extra case</span></td>
@@ -202,7 +204,7 @@ export default function ScriptRunnerCloudPage() {
                   <th scope="col">Case</th>
                   <th scope="col">Probability</th>
                   <th scope="col">Impact</th>
-                  <th scope="col">Original (Data Center)</th>
+                  <th scope="col">Original (mocked Data Center API)</th>
                   <th scope="col">Port (Jira Cloud)</th>
                   <th scope="col">Broken port M2</th>
                 </tr>
