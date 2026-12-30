@@ -449,3 +449,8 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.risk-form-embed { display: block; width: 100%; max-width: 100%; border: 0; background: transparent; }
+.risk-form-fallback { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.risk-form-fallback a { color: var(--accent-ink); text-decoration: underline; }
+@media (max-width: 600px) { .risk-form { padding: 12px; } }

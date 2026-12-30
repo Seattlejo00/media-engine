@@ -56,5 +56,27 @@
   }
   document.addEventListener("click", click, true);
   document.addEventListener("auxclick", click, true);
+
+  const submissions = new Set();
+  window.addEventListener("message", (event) => {
+    if (event.origin !== "https://tally.so") return;
+    const frames = Array.from(document.querySelectorAll(".risk-form-embed"));
+    if (!frames.some((frame) => frame.contentWindow === event.source)) return;
+    let data = event.data;
+    try {
+      if (typeof data === "string") data = JSON.parse(data);
+    } catch {
+      return;
+    }
+    if (!data || data.event !== "Tally.FormSubmitted" || data.payload?.formId !== "8NGRll") return;
+    const id = data.payload.id;
+    if (id) {
+      if (submissions.has(id)) return;
+      submissions.add(id);
+    }
+    // Count the submission only; never send form answers to analytics.
+    send("risk-report-submitted");
+  });
+
   view();
 })();
