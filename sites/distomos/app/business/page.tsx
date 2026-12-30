@@ -1,49 +1,77 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-
-const contextWindowUrl = "https://contextwindow.distomostech.com";
-const inquiryEmail = "james@distomostech.com";
-const inquiryHref = `mailto:${inquiryEmail}?subject=Business%20inquiry%20for%20Distomos`;
+import { SiteFooter } from "../site-footer";
+import { SiteHeader } from "../site-header";
+import { contextWindowUrl, inquiryEmail, inquiryHref, mondayUrl } from "../site";
 
 export const metadata: Metadata = {
-  title: "Business inquiries — Distomos",
-  description: "Partnerships, sponsorships, and business inquiries for Distomos and The Context Window.",
+  title: "Contact — Distomos",
+  description: "Email Distomos about ScriptRunner Cloud ports, software work, Monday Numbers, or The Context Window.",
   alternates: { canonical: "/business" },
 };
 
 const inquiryTypes = [
-  ["01", "Partnerships", "Distribution, platform, and editorial collaborations that make The Context Window more useful and more widely available."],
-  ["02", "Sponsorships", "Thoughtful brand integrations for organizations that want to reach people following consequential AI developments."],
-  ["03", "Other inquiries", "Research collaborations, press, investment, and ideas that do not fit neatly into a predefined category."],
+  ["01", "ScriptRunner Cloud", "Audits and ports of ScriptRunner for Jira Data Center Groovy scripts, with behavior tests. Start with 5 scripts for a free risk report."],
+  ["02", "Software for a small business", "AI tools and custom software. Describe the workflow, the systems involved, and any date that matters."],
+  ["03", "Monday Numbers", "Questions about the Monday Numbers waitlist. The product is in development and does not run payroll."],
+  ["04", "The Context Window", "Partnerships, sponsorships, press, and other inquiries about the daily AI briefing."],
 ];
 
 export default function Business() {
-  return <main className="business-page">
-    <section className="business-hero">
-      <div className="business-art" />
-      <div className="business-shade" />
-      <header>
-        <Link className="wordmark" href="/" aria-label="Distomos home"><i>D</i><span>DISTOMOS</span></Link>
-        <nav><Link href="/">Home</Link><a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">The Context Window</a></nav>
-        <a className="nav-cta" href={inquiryHref}>Get in touch <b>↗</b></a>
-      </header>
-      <div className="business-copy shell">
-        <p className="overline"><span /> BUSINESS INQUIRIES</p>
-        <h1>Good work starts<br />with <em>context.</em></h1>
-        <div className="business-intro">
-          <p>Distomos is building a more useful way to understand what is changing in AI. If your organization sees a meaningful way to work together, we would like to hear it.</p>
-          <a href={inquiryHref}>{inquiryEmail} <b>↗</b></a>
-        </div>
-      </div>
-    </section>
-    <section className="business-paths shell" aria-labelledby="business-paths-title">
-      <div><p className="index">01 / WAYS TO WORK TOGETHER</p><h2 id="business-paths-title">A direct line for<br /><em>serious ideas.</em></h2></div>
-      <ol>{inquiryTypes.map(([number, title, description]) => <li key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
-    </section>
-    <section className="business-contact shell">
-      <p className="index">02 / START A CONVERSATION</p>
-      <div><h2>Tell us what you are<br />trying to make possible.</h2><p>Include a short description of your organization, the opportunity, and any timing that matters. We will respond if there is a strong fit.</p><a href={inquiryHref}>Write to Distomos <b>↗</b></a></div>
-    </section>
-    <footer className="shell"><Link className="wordmark" href="/"><i>D</i><span>DISTOMOS</span></Link><p>Publisher of The Context Window.<br />Signal over noise, every morning.</p><nav><Link href="/">Home</Link><a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">The Context Window</a><a href={inquiryHref}>Email us</a></nav><div className="footer-bottom"><span>© 2026 DISTOMOS</span><span>BUSINESS INQUIRIES</span><span>DENVER, COLORADO</span></div></footer>
-  </main>;
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <SiteHeader />
+      <main id="main" className="business-page">
+        <section className="hero shell page-hero">
+          <div className="hero-copy">
+            <p className="kicker">Contact</p>
+            <h1>Write to Distomos.</h1>
+            <p className="lead">
+              Email is the contact path. Include the work you need, the systems involved, and any timing that matters.
+            </p>
+            <div className="hero-actions">
+              <a className="button" href={inquiryHref}>{inquiryEmail}</a>
+              <Link className="text-link" href="/scriptrunner-cloud#risk-report">ScriptRunner risk report</Link>
+            </div>
+          </div>
+        </section>
+        <section className="shell section" aria-labelledby="business-paths-title">
+          <p className="index">01 / What to write about</p>
+          <h2 id="business-paths-title">One inbox. Four common reasons.</h2>
+          <ol className="steps">
+            {inquiryTypes.map(([number, title, description]) => (
+              <li key={number}>
+                <span>{number}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="band">
+          <div className="shell split">
+            <div>
+              <p className="index">02 / Start</p>
+              <h2>Send the details you already have.</h2>
+            </div>
+            <div className="prose">
+              <p>
+                For ScriptRunner work, attach up to 5 scripts if you want the free risk report. For other work, a short
+                description is enough to start.
+              </p>
+              <p>
+                Monday Numbers: <a href={mondayUrl} target="_blank" rel="noopener noreferrer">product page and waitlist</a>.
+                The Context Window: <a href={contextWindowUrl} target="_blank" rel="noopener noreferrer">publication site</a>.
+              </p>
+              <p><a className="button" href={inquiryHref}>Email {inquiryEmail}</a></p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

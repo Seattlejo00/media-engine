@@ -13,14 +13,21 @@ async function render(path = "/") {
   );
 }
 
+const personalDetailPattern = /O['’]?Connor|oconnor|Alkire|Littleton|headshot|portrait|\bphone\b/i;
+
 test("server-renders the finished Distomos homepage", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
-  assert.match(html, /<title>Distomos — See the shape of what’s next<\/title>/i);
-  assert.match(html, /See the shape/);
-  assert.match(html, /THE CONTEXT WINDOW BY DISTOMOS/);
+  assert.match(html, /<title>Distomos — ScriptRunner Cloud ports and software for small businesses<\/title>/i);
+  assert.match(html, /Port ScriptRunner scripts to Jira Cloud/);
+  assert.match(html, /January 31, 2027/);
+  assert.match(html, /March 28, 2029/);
+  assert.match(html, /href="\/scriptrunner-cloud"/);
+  assert.match(html, /Monday Numbers/);
+  assert.match(html, /https:\/\/monday\.distomostech\.com/);
+  assert.match(html, /does not run payroll/);
   const episode = JSON.parse(await readFile(new URL("../app/latest-episode.json", import.meta.url), "utf8"));
   assert.ok(html.includes(episode.title));
   assert.match(html, /https:\/\/contextwindow\.distomostech\.com/);
@@ -28,20 +35,49 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(html, /https:\/\/www\.youtube\.com\/@TheContextWindow-q1z/);
   assert.match(html, /href="\/business"/);
   assert.match(html, /class="playback-icon"/);
+  assert.match(html, /james@distomostech\.com/);
   assert.doesNotMatch(html, /▶|Ⅱ/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SoundHelix/i);
   assert.doesNotMatch(html, /<form|type="email"/i);
+  assert.doesNotMatch(html, personalDetailPattern);
+  assert.doesNotMatch(html, /See the shape of what/);
 });
 
-test("server-renders the business inquiries page", async () => {
+test("server-renders the ScriptRunner Cloud page", async () => {
+  const response = await render("/scriptrunner-cloud");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /ScriptRunner Cloud ports — Distomos/);
+  assert.match(html, /mocked Jira/);
+  assert.match(html, /real Jira Cloud test is in progress/);
+  assert.match(html, /scripts in this demo are small/);
+  assert.match(html, /\$950/);
+  assert.match(html, /\$3,500/);
+  assert.match(html, /\$11,000/);
+  assert.match(html, /5 business days/);
+  assert.match(html, /mailto:james@distomostech\.com/);
+  assert.match(html, /<form/);
+  assert.match(html, /Apache-2.0/);
+  assert.match(html, />11</);
+  assert.match(html, />68</);
+  assert.match(html, />53</);
+  assert.match(html, />15</);
+  assert.match(html, /5 of 5/);
+  assert.doesNotMatch(html, personalDetailPattern);
+});
+
+test("server-renders the contact page", async () => {
   const response = await render("/business");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Business inquiries — Distomos/);
-  assert.match(html, /Good work starts/);
+  assert.match(html, /Contact — Distomos/);
   assert.match(html, /mailto:james@distomostech\.com/);
-  assert.match(html, /Partnerships/);
-  assert.match(html, /Sponsorships/);
+  assert.match(html, /ScriptRunner Cloud/);
+  assert.match(html, /Monday Numbers/);
+  assert.match(html, /https:\/\/monday\.distomostech\.com/);
+  assert.match(html, /The Context Window/);
+  assert.doesNotMatch(html, /Jobber|\$412/);
+  assert.doesNotMatch(html, personalDetailPattern);
 });
 
 test("ships the required imagery and pipeline-owned episode data", async () => {
@@ -55,6 +91,6 @@ test("ships the required imagery and pipeline-owned episode data", async () => {
   assert.match(episode.date, /^\d{4}-\d{2}-\d{2}$/);
   assert.match(episode.youtube_url, /^https:\/\/youtube\.com\/watch\?v=/);
   assert.match(layout, /metadataBase: new URL\("https:\/\/distomostech\.com"\)/);
-  await access(new URL("../public/landsat-kevir.jpg", import.meta.url));
   await access(new URL("../public/og.png", import.meta.url));
+  await access(new URL("../public/favicon.svg", import.meta.url));
 });

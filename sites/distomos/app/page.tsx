@@ -1,63 +1,184 @@
-import { DailyArtwork } from "./art";
+import Link from "next/link";
 import { LatestBriefing } from "./signal";
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
 import latest from "./latest-episode.json";
-
-const contextWindowUrl = process.env.NEXT_PUBLIC_CONTEXT_WINDOW_URL || "https://contextwindow.distomostech.com";
-const spotifyUrl = "https://open.spotify.com/show/033OoZlyZBlEwCd6kmNdpT";
-const youtubeUrl = "https://www.youtube.com/@TheContextWindow-q1z";
+import { contextWindowUrl, mondayUrl, riskReportMailto, spotifyUrl, youtubeUrl } from "./site";
 
 export default function Home() {
-  return <main>
-    <section className="hero" id="top">
-      <DailyArtwork />
-      <div className="hero-shade" />
-      <header>
-        <a className="wordmark" href="#top" aria-label="Distomos home"><i>D</i><span>DISTOMOS</span></a>
-        <nav><a href="#context-window">The Context Window</a><a href="#about">About</a><a href="/business">Business</a></nav>
-        <a className="nav-cta" href="#context-window">Start here <b>↗</b></a>
-      </header>
-      <div className="hero-copy">
-        <p className="overline"><span /> THE CONTEXT WINDOW BY DISTOMOS</p>
-        <h1>See the shape<br />of what’s <em>next.</em></h1>
-        <div className="hero-foot"><p>Distomos publishes The Context Window—the essential briefing on what changed and why it matters.</p><a href="#context-window">Start with The Context Window <b>↘</b></a></div>
-      </div>
-    </section>
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <SiteHeader />
+      <main id="main">
+        <section className="hero shell">
+          <div className="hero-copy">
+            <p className="kicker">Engineering studio · ScriptRunner Cloud</p>
+            <h1>Port ScriptRunner scripts to Jira Cloud, and test that each port still behaves the same.</h1>
+            <p className="lead">
+              Distomos builds AI tools and software for small businesses. The current offer is a measured port of
+              ScriptRunner for Jira Data Center Groovy scripts to Jira Cloud and Forge.
+            </p>
+            <p className="dates">
+              Connect end of support is January 31, 2027. Atlassian Data Center reaches end of life on March 28, 2029.
+            </p>
+            <div className="hero-actions">
+              <Link className="button" href="/scriptrunner-cloud#risk-report">Send 5 scripts for a free risk report</Link>
+              <Link className="text-link" href="/scriptrunner-cloud">Read the method, demo, and prices</Link>
+            </div>
+          </div>
+          <aside className="hero-panel" aria-labelledby="demo-snapshot-title">
+            <p className="index" id="demo-snapshot-title">Public demo snapshot</p>
+            <dl className="stat-grid">
+              <div><dt>Scripted fields</dt><dd>11</dd></div>
+              <div><dt>Test cases</dt><dd>68</dd></div>
+              <div><dt>Exact matches</dt><dd>53</dd></div>
+              <div><dt>Documented differences</dt><dd>15</dd></div>
+              <div><dt>Unexpected results</dt><dd>0</dd></div>
+              <div><dt>Broken ports caught</dt><dd>5 of 5</dd></div>
+            </dl>
+            <p className="limit-note">
+              Source: a public Apache-2.0 repository. Tested against mocked Jira so far. A real Jira Cloud test is in progress.
+              The scripts in this demo are small.
+            </p>
+          </aside>
+        </section>
 
-    <section className="manifesto shell" id="about">
-      <p className="index">00 / WHY WE EXIST</p>
-      <div><h2>AI changes every day.<br /><em>Understanding it shouldn’t take all day.</em></h2><p>Distomos publishes The Context Window for people who want to understand artificial intelligence without living inside the news cycle. We read the noise, find the signal, and deliver the essential context every morning.</p></div>
-    </section>
+        <section className="band">
+          <div className="shell split">
+            <div>
+              <p className="index">01 / The problem</p>
+              <h2>Data Center Groovy does not run as-is on Cloud.</h2>
+            </div>
+            <div className="prose">
+              <p>
+                ScriptRunner on Jira Data Center can run Groovy against the Data Center Java API. Jira Cloud uses a different
+                app model. A script that works on Data Center can fail, change behavior, or become unmaintainable after a move
+                to Cloud and Forge.
+              </p>
+              <p>
+                Distomos ports those scripts and writes behavior tests that compare the original result with the port.
+                Differences are listed. Unexpected mismatches are treated as defects.
+              </p>
+            </div>
+          </div>
+        </section>
 
-    <section className="daily shell" id="context-window">
-      <div className="daily-intro">
-        <p className="index">01 / THE DAILY SIGNAL</p>
-        <div className="daily-lockup"><i /> <span>THE CONTEXT WINDOW<small>BY DISTOMOS</small></span></div>
-        <h2>The most important AI news.<br /><em>Every morning.</em></h2>
-        <p>An eight-minute briefing on what changed, why it matters, and what comes next. No hype. Just signal.</p>
-        <div className="daily-actions">
-          <a className="text-link" href={contextWindowUrl} target="_blank">Explore The Context Window <b>↗</b></a>
-          <a className="text-link" href={spotifyUrl} target="_blank" rel="noopener noreferrer">Listen on Spotify <b>↗</b></a>
-          <a className="text-link" href={youtubeUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube <b>↗</b></a>
-        </div>
-      </div>
-      <LatestBriefing fallback={latest} feedUrl={`${contextWindowUrl}/static/articles.json`} />
-    </section>
+        <section className="shell section" id="method">
+          <p className="index">02 / Method</p>
+          <h2>Port the script. Then prove the behavior.</h2>
+          <ol className="steps">
+            <li>
+              <span>01</span>
+              <div>
+                <h3>Inventory</h3>
+                <p>Read each Groovy script, the Jira objects it touches, and the cases that matter in production.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h3>Port</h3>
+                <p>Rewrite the script for Jira Cloud and Forge, keeping the original behavior as the target.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h3>Compare</h3>
+                <p>Run the same cases against the original and the port. Record exact matches and documented differences.</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <h3>Report</h3>
+                <p>Return the port, the test results, and a plain list of remaining risks.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
 
-    <section className="methodology shell" id="methodology">
-      <div>
-        <p className="index">02 / HOW IT WORKS</p>
-        <h2>Fully automated.<br /><em>Radically transparent.</em></h2>
-      </div>
-      <ol>
-        <li><span>01</span><div><h3>Discover</h3><p>The system scans current AI reporting and ranks stories by impact, novelty, and reach.</p></div></li>
-        <li><span>02</span><div><h3>Interrogate</h3><p>AI hosts examine the strongest claims, disagree where useful, and connect the day’s events to the larger picture.</p></div></li>
-        <li><span>03</span><div><h3>Publish</h3><p>Audio, video, sources, scores, and transcripts are produced and distributed without a human in the publishing loop.</p></div></li>
-      </ol>
-      <p className="automation-note">Automation is the format, not a claim of infallibility. Every briefing preserves its sources so readers can inspect the reporting behind it.</p>
-    </section>
+        <section className="band" id="pricing">
+          <div className="shell">
+            <p className="index">03 / Pricing</p>
+            <h2>Fixed scopes. Written results.</h2>
+            <div className="price-grid">
+              <article>
+                <p className="price-kicker">Audit</p>
+                <p className="price">$950</p>
+                <p>Up to 50 scripts. Inventory, Cloud risk, and a recommended port order.</p>
+              </article>
+              <article>
+                <p className="price-kicker">Port</p>
+                <p className="price">$3,500</p>
+                <p>Up to 10 scripts, with behavior tests for each port.</p>
+              </article>
+              <article>
+                <p className="price-kicker">Port</p>
+                <p className="price">$11,000</p>
+                <p>Up to 40 scripts, with behavior tests for each port.</p>
+              </article>
+            </div>
+            <p className="free-offer">
+              Free start: send 5 scripts and get a risk report in 5 business days.
+              {" "}
+              <a href={riskReportMailto}>Email the scripts</a>
+              {" · "}
+              <Link href="/scriptrunner-cloud#risk-report">Use the intake form</Link>
+            </p>
+          </div>
+        </section>
 
-    <section className="art-break"><div /><p>Patterns appear<br />before predictions.</p><small>EARTH AS ART · USGS / NASA LANDSAT</small></section>
+        <section className="shell section" id="work">
+          <p className="index">04 / Other work</p>
+          <h2>Existing products stay on the site.</h2>
+          <div className="work-grid">
+            <article className="work-card">
+              <p className="price-kicker">In development</p>
+              <h3>Monday Numbers</h3>
+              <p>
+                A planned Monday email for home-service companies: crew commissions, bonuses, and piece-rate pay, with the
+                math shown. It calculates earnings. It does not run payroll or move money. The waitlist is open.
+              </p>
+              <a className="text-link" href={mondayUrl} target="_blank" rel="noopener noreferrer">Monday Numbers product page</a>
+            </article>
+            <article className="work-card">
+              <p className="price-kicker">Daily briefing</p>
+              <h3>The Context Window</h3>
+              <p>
+                Distomos publishes The Context Window, a daily briefing on what changed in AI and why it matters.
+                Audio, video, sources, and transcripts stay on the publication site. The card below is the latest
+                episode stored on this site.
+              </p>
+              <div className="inline-links">
+                <a className="text-link" href={contextWindowUrl} target="_blank" rel="noopener noreferrer">Open the publication</a>
+                <a className="text-link" href={spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a>
+                <a className="text-link" href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>
+              </div>
+            </article>
+          </div>
+          <div className="briefing-wrap">
+            <LatestBriefing fallback={latest} feedUrl={`${contextWindowUrl}/static/articles.json`} />
+          </div>
+        </section>
 
-    <footer className="shell"><div className="wordmark"><i>D</i><span>DISTOMOS</span></div><p>Publisher of The Context Window.<br />Signal over noise, every morning.</p><nav><a href={contextWindowUrl} target="_blank">The Context Window</a><a href={spotifyUrl} target="_blank" rel="noopener noreferrer">Spotify</a><a href={youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a><a href="#about">About</a><a href="/business">Business inquiries</a></nav><div className="footer-bottom"><span>© 2026 DISTOMOS</span><span>EARTH IMAGERY: USGS / NASA LANDSAT</span><span>DENVER, COLORADO</span></div></footer>
-  </main>;
+        <section className="shell section about" id="about">
+          <p className="index">05 / About</p>
+          <h2>A one-person engineering studio.</h2>
+          <div className="prose">
+            <p>
+              Distomos LLC builds software for small businesses. James does the engineering. Contact is by email at
+              {" "}
+              <a href="mailto:james@distomostech.com">james@distomostech.com</a>.
+            </p>
+            <p>
+              The studio is in Denver, Colorado. There is no sales call required to start the ScriptRunner risk report.
+            </p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

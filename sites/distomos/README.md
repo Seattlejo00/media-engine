@@ -1,9 +1,9 @@
 # Distomos site
 
-The Distomos parent-brand site, built with
-[vinext](https://github.com/cloudflare/vinext) and React. It includes a latest
-briefing surface for The Context Window and is configured as an OpenAI Sites
-project.
+The Distomos engineering-studio site, built with
+[vinext](https://github.com/cloudflare/vinext) and React. The homepage leads
+with ScriptRunner Cloud ports, keeps The Context Window and Monday Numbers,
+and is configured as an OpenAI Sites project.
 
 Read [`AGENTS.md`](AGENTS.md) before changing the app or hosting configuration.
 Repository-wide architecture and conventions live in
