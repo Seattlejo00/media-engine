@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const inquiryTypes = [
   ["01", "Questions before sending code", "The number of scripts, their types and a line on what each does. No code needed."],
-  ["02", "The free risk report", "Up to 5 exported ScriptRunner scripts, with passwords, tokens and personal data removed. The report comes in 5 business days."],
+  ["02", "The free risk report", "Up to 5 exported ScriptRunner scripts, with passwords, tokens and personal data removed. It's a written review, not a port, and it comes in 5 business days."],
   ["03", "A quote for an audit or port", "Your script count and Jira setup. Scope, price and delivery date are set in writing in the quote."],
 ];
 
@@ -52,7 +52,7 @@ export default function Business() {
           </ol>
           <ul className="link-row">
             <li><a href={noCodeMailto}>Email without code</a></li>
-            <li><Link href="/scriptrunner-cloud#risk-report">Send scripts for the risk report</Link></li>
+            <li><Link href="/scriptrunner-cloud#risk-report">Get a free 5-script risk report</Link></li>
           </ul>
         </section>
         <section className="band">

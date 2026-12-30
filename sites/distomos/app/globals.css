@@ -111,6 +111,8 @@ img { max-width: 100%; }
   align-items: center;
   font-size: 14px;
   font-weight: 700;
+  white-space: nowrap;
+  flex: none;
 }
 .nav-cta:hover, .nav-cta:focus-visible { background: var(--accent-ink); }
 .site-nav.open {
@@ -154,6 +156,7 @@ h3 { font-size: 24px; margin: 0 0 8px; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   background: var(--accent);
   color: white;
   text-decoration: none;
@@ -164,6 +167,9 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 }
 .button:hover, .button:focus-visible { background: var(--accent-ink); }
 .text-link { color: var(--accent-ink); display: inline-flex; align-items: center; min-height: 44px; }
+/* What the free report is, and the code-handling terms, directly under the hero buttons. */
+.hero-offer { max-width: 42rem; margin: 20px 0 0; color: var(--ink); font-size: 16px; line-height: 1.55; }
+.hero-fineprint { max-width: 42rem; margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 /* Inline links in running text: underlined, on the baseline, normal line height.
    (Tailwind's preflight sets text-decoration: inherit on links, which hid them.) */
@@ -418,6 +424,7 @@ h3 { font-size: 24px; margin: 0 0 8px; }
     background: transparent;
   }
   .nav-cta { display: inline-flex; }
+  .site-nav a { white-space: nowrap; }
   .site-nav a.nav-cta-mobile { display: none; }
   .hero { grid-template-columns: 1.3fr 0.9fr; align-items: start; padding-top: 72px; }
   .page-hero { grid-template-columns: 1fr; }

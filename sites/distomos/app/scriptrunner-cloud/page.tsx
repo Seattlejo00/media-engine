@@ -74,12 +74,15 @@ export default function ScriptRunnerCloudPage() {
               whichever fits the script. Each port runs against the same test cases as the original Groovy, and every
               difference is written down.
             </p>
-            <p className="dates">Atlassian Data Center reaches end of life on March 28, 2029.</p>
             <div className="hero-actions">
-              <a className="button" href="#risk-report">Send 5 scripts</a>
+              <a className="button" href="#risk-report">Get a free 5-script risk report</a>
+              <a className="text-link" href={noCodeMailto}>Ask questions without sending code</a>
               <a className="text-link" href="#example">See a worked example</a>
-              <a className="text-link" href="#handling">Ask questions without sending code</a>
             </div>
+            <p className="hero-offer">
+              The free risk report is a written review of up to 5 scripts, not a port. You&apos;ll get it in 5
+              business days.
+            </p>
           </div>
         </section>
 
@@ -142,9 +145,9 @@ export default function ScriptRunnerCloudPage() {
                   The values differ, and the cause is known and written down with the result. Of the 23 on Jira Cloud,
                   9 also showed up in the mocked run: in 8 cases the original Groovy throws an error and the port
                   leaves the field empty for that issue, and in 1 case the original returns false, which a number field
-                  can&apos;t store. The other 14 are inputs that Jira Cloud stores differently: datetime custom fields
-                  keep only minutes, and comment and changelog timestamps cannot be backdated. For all 14, rerunning the
-                  original Groovy on the data Jira actually stored matched the Forge port.
+                  can&apos;t store. The other 14 are test inputs that Jira Cloud couldn&apos;t reproduce exactly: in 5,
+                  datetime custom fields keep only minutes, and in 9, transition and issue-update times on freshly
+                  created test issues cannot be backdated.
                 </dd>
               </div>
               <div>
@@ -156,10 +159,15 @@ export default function ScriptRunnerCloudPage() {
               <p className="price-kicker">Limits found in this test</p>
               <h3>Issue view is not the same as search.</h3>
               <ul>
-                <li>The scripts in these runs are small, and they are all scripted fields.</li>
                 <li>
-                  Forge custom field value functions run on the Jira issue view, not over REST or JQL. Making those
-                  values readable in search needs event-driven recompute, which this test did not build or test.
+                  The scripts in these runs are small, and they are all scripted fields ported to Forge. ScriptRunner
+                  Cloud, listeners and Behaviours weren&apos;t tested.
+                </li>
+                <li>
+                  Forge custom field value functions run on the Jira issue view, not over REST or JQL. I added a
+                  separate step that calculated and stored the values, and ran it from the test harness. Keeping
+                  stored values current when related issues change needs event-driven recompute, which this test did
+                  not build or test.
                 </li>
               </ul>
             </div>
@@ -294,12 +302,12 @@ export default function ScriptRunnerCloudPage() {
             <article>
               <p className="price-kicker">Starter port</p>
               <p className="price">$3,500</p>
-              <p>Up to 5 scripts, with behavior tests for each port. Recompute for search is not listed in this tier.</p>
+              <p>Up to 5 scripts. Cloud code, comparison tests and a difference report. This tier does not include automatic recompute when issues change.</p>
             </article>
             <article className="price-featured">
               <p className="price-kicker">Standard port</p>
               <p className="price">$6,000</p>
-              <p>Up to 10 scripts, with behavior tests for each port, including event-driven recompute so values stay current in search and filters.</p>
+              <p>Up to 10 scripts. Cloud code, comparison tests, a difference report and event-driven recompute, so stored values stay current in search and filters.</p>
             </article>
             <article>
               <p className="price-kicker">11+ scripts</p>
@@ -312,7 +320,7 @@ export default function ScriptRunnerCloudPage() {
             <p>
               A Forge field&apos;s value function runs only when someone opens the issue. For the value to stay current
               in JQL, filters and REST, the app has to recompute and store it when issues change. The Standard port
-              includes that. The public demo did not build or test event-driven recompute, so there is no result for
+              includes that; the $3,500 Starter port does not. The public demo did not build or test event-driven recompute, so there is no result for
               it on this page. If your fields need to work in search, say so when you ask for a quote.
             </p>
           </div>
@@ -361,9 +369,9 @@ export default function ScriptRunnerCloudPage() {
         <section className="band" id="risk-report">
           <div className="shell">
             <p className="index">07 / Free risk report</p>
-            <h2>Send 5 scripts and get a risk report in 5 business days.</h2>
+            <h2>Get a free 5-script risk report in 5 business days.</h2>
             <p className="section-lead">
-              Email the exported scripts to <a href={riskReportMailto}>{inquiryEmail}</a> or use the form. Remove
+              It&apos;s a written review of up to 5 scripts, not a port. Email the exported scripts to <a href={riskReportMailto}>{inquiryEmail}</a> or use the form. Remove
               passwords, tokens and personal data first.
             </p>
             <RiskReportForm />

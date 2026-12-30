@@ -35,11 +35,11 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link className="nav-cta-mobile" href="/scriptrunner-cloud#risk-report" onClick={() => setOpen(false)}>
-            Send 5 scripts
+            Get a free 5-script risk report
           </Link>
         </nav>
         <Link className="nav-cta" href="/scriptrunner-cloud#risk-report">
-          Send 5 scripts
+          Get a free 5-script risk report
         </Link>
       </div>
     </header>

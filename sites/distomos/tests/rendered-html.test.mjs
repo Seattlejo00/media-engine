@@ -21,7 +21,7 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
   const html = await response.text();
   assert.match(html, /<title>Distomos — ScriptRunner Cloud ports for Jira admins and Atlassian partners<\/title>/i);
-  assert.match(html, /Port your ScriptRunner scripts to Jira Cloud and test that they still work the same way\./);
+  assert.match(html, /Will your ScriptRunner scripts give the same answers on Jira Cloud\?/);
   assert.match(html, /For Jira admins and Atlassian partners/);
   assert.doesNotMatch(html, /small business|AI tools and software/i);
   assert.match(html, /March 28, 2029/);

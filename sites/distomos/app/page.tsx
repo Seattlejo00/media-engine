@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-import { noCodeMailto, riskReportMailto, sourceRepoUrl } from "./site";
+import { noCodeMailto, sourceRepoUrl } from "./site";
 
 export default function Home() {
   return (
@@ -11,17 +11,26 @@ export default function Home() {
       <main id="main">
         <section className="hero shell">
           <div className="hero-copy">
-            <p className="kicker">For Jira admins and Atlassian partners</p>
-            <h1>Port your ScriptRunner scripts to Jira Cloud and test that they still work the same way.</h1>
+            <p className="kicker">For Jira admins and Atlassian partners moving from Data Center to Cloud</p>
+            <h1>Will your ScriptRunner scripts give the same answers on Jira Cloud?</h1>
             <p className="lead">
-              I rewrite ScriptRunner for Jira Data Center Groovy scripts for Jira Cloud, then run the same test cases
-              against the original and the port and report every difference.
+              I rewrite your Data Center Groovy scripts for ScriptRunner Cloud or Forge and test them against the
+              originals. You get the Cloud code, tests you can rerun and a written record of every difference the
+              tests find.
             </p>
-            <p className="dates">Atlassian Data Center reaches end of life on March 28, 2029.</p>
             <div className="hero-actions">
-              <Link className="button" href="/scriptrunner-cloud#risk-report">Send 5 scripts</Link>
-              <Link className="text-link" href="/scriptrunner-cloud#example">See a worked example</Link>
+              <Link className="button" href="/scriptrunner-cloud#risk-report">Get a free 5-script risk report</Link>
+              <a className="text-link" href={noCodeMailto}>Ask questions without sending code</a>
             </div>
+            <p className="hero-offer">
+              I&apos;ll review up to 5 exported scripts and tell you what could change, how I&apos;d move them and
+              what I&apos;d test. The report is a written review, not a port, and you&apos;ll get it in 5 business days.
+            </p>
+            <p className="hero-fineprint">
+              You don&apos;t need a sales call, and I never ask for production or administrator access. If you need an
+              NDA, I&apos;ll sign yours before you send any files. I won&apos;t use AI tools on your code unless you
+              agree in writing.
+            </p>
           </div>
           <aside className="hero-panel" aria-labelledby="demo-snapshot-title">
             <p className="index" id="demo-snapshot-title">Tested on Jira Cloud · Dec 30, 2026</p>
@@ -47,7 +56,8 @@ export default function Home() {
               102 transitions) caught the fifth.
             </p>
             <p className="limit-note">
-              The scripts are small. Forge field values show on the issue view but not in REST or JQL, unless a separate recompute updates search.
+              The scripts are small Forge scripted fields. ScriptRunner Cloud, listeners and Behaviours weren&apos;t
+              tested. Forge field values show on the issue view but not in REST or JQL, unless a separate recompute updates search.
               {" "}
               <Link href="/scriptrunner-cloud#demo">Full results and limits</Link>
             </p>
@@ -58,17 +68,34 @@ export default function Home() {
           <div className="shell split">
             <div>
               <p className="index">01 / The problem</p>
-              <h2>Data Center Groovy doesn&apos;t run as-is on Cloud.</h2>
+              <h2>Opening the issue isn&apos;t enough to check a port.</h2>
             </div>
             <div className="prose">
               <p>
-                ScriptRunner on Jira Data Center runs Groovy against the Data Center Java API. Jira Cloud uses a
-                different app model, so a script that worked on Data Center can fail on Cloud or return a different
-                value without any error.
+                ScriptRunner on Data Center uses a Java API that Jira Cloud doesn&apos;t have. Rewriting a script can
+                change what it returns and where your team can use the result.
               </p>
               <p>
-                I do the rewrite for Jira admins, and for Atlassian partners who want to hand off script porting on a
-                client project.
+                <strong>The calculation can be wrong.</strong> In my demo, I deliberately broke a Forge port that
+                counts completed stories under an epic. It counted 0 where the original counted 2, and the comparison
+                tests caught it. None of the 68 test cases caught another deliberately broken port, which read only
+                the first page of an issue&apos;s history. An extra test issue with 102 transitions did.
+              </p>
+              <p>
+                <strong>The calculation can be right while search is out of date.</strong> This applies to Forge
+                scripted fields. When I tested them on Jira Cloud, reading an issue through the API didn&apos;t
+                trigger the calculation; Forge runs it only when someone opens the issue in Jira. So I added a separate
+                step to calculate and store the values. Without updates when related issues change, filters can show
+                an old value or none at all. My test didn&apos;t cover ScriptRunner Cloud.
+              </p>
+              <p>
+                My demo calculated and stored those values, and I ran that step from the test harness. It didn&apos;t
+                test updating them automatically when issues change.
+              </p>
+              <p>
+                If you find these requirements while scoping the migration, you can include them in the work. If you
+                find them during acceptance testing, you may have to reopen the port and repeat the tests. Partners
+                working to a fixed quote may have to absorb that rework.
               </p>
             </div>
           </div>
@@ -111,6 +138,11 @@ export default function Home() {
               </div>
             </li>
           </ol>
+          <p className="section-lead" style={{ marginTop: 24 }}>
+            If Data Center is still running, now is a good time to record what your scripts return on real issues. I
+            tested the original Groovy against a mocked Data Center API, but your existing results show what your
+            team actually relies on. Atlassian Data Center reaches end of life on March 28, 2029.
+          </p>
         </section>
 
         <section className="band" id="pricing">
@@ -126,12 +158,12 @@ export default function Home() {
               <article>
                 <p className="price-kicker">Starter port</p>
                 <p className="price">$3,500</p>
-                <p>Up to 5 scripts, with behavior tests for each port. Recompute for search is not listed in this tier.</p>
+                <p>Up to 5 scripts. Cloud code, comparison tests and a difference report. This tier does not include automatic recompute when issues change.</p>
               </article>
               <article className="price-featured">
                 <p className="price-kicker">Standard port</p>
                 <p className="price">$6,000</p>
-                <p>Up to 10 scripts, with behavior tests for each port, including event-driven recompute so values stay current in search and filters.</p>
+                <p>Up to 10 scripts. Cloud code, comparison tests, a difference report and event-driven recompute, so stored values stay current in search and filters.</p>
               </article>
               <article>
                 <p className="price-kicker">11+ scripts</p>
@@ -145,10 +177,10 @@ export default function Home() {
               <Link href="/scriptrunner-cloud#pricing">What each tier delivers</Link>
             </p>
             <p className="free-offer">
-              To start for free, send 5 scripts. You&apos;ll get a risk report in 5 business days.
+              The free risk report is a written review of up to 5 scripts, not a port. You&apos;ll get it in 5 business days.
             </p>
             <ul className="link-row">
-              <li><a href={riskReportMailto}>Email the scripts</a></li>
+              <li><Link href="/scriptrunner-cloud#risk-report">Get a free 5-script risk report</Link></li>
               <li><a href={noCodeMailto}>Ask questions without sending code</a></li>
             </ul>
           </div>
@@ -156,11 +188,29 @@ export default function Home() {
 
         <section className="shell section about" id="about">
           <p className="index">04 / About</p>
-          <h2>One engineer, by email.</h2>
+          <h2>Why hand me the scripts?</h2>
           <div className="prose">
             <p>
-              Distomos LLC is a one-person studio in Denver, Colorado. I&apos;m James, and I do the porting, testing
-              and correspondence myself. You can email me at
+              Distomos LLC is a one-person studio in Denver, Colorado. I&apos;m James, an independent engineer, and I
+              do the porting, testing and correspondence myself. I work for a fixed price. I set the scope and
+              price in writing before work starts. You get the ported code and the
+              tests, which you can rerun.
+            </p>
+            <p>
+              I&apos;m independent of Atlassian and Adaptavist. For each script I&apos;ll recommend Forge, ScriptRunner
+              Cloud or a built-in replacement such as Jira Automation, whichever fits.
+            </p>
+            <p>
+              If you&apos;re a Jira admin, you decide what must keep working and review the results without building
+              the ports and tests yourself. If you&apos;re an Atlassian partner, I work alongside your team and take
+              the ScriptRunner work at a published price while you run the client migration.
+            </p>
+            <p>
+              Whoever you choose, ask to see how the original and the port performed on the same cases, and which
+              differences still need a decision.
+            </p>
+            <p>
+              You can email me at
               {" "}
               <a href="mailto:james@distomostech.com">james@distomostech.com</a>.
             </p>
