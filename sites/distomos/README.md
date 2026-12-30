@@ -1,9 +1,8 @@
 # Distomos site
 
-The Distomos parent-brand site, built with
-[vinext](https://github.com/cloudflare/vinext) and React. It includes a latest
-briefing surface for The Context Window and is configured as an OpenAI Sites
-project.
+The Distomos engineering-studio site, built with
+[vinext](https://github.com/cloudflare/vinext) and React. The homepage leads
+with ScriptRunner Cloud ports and is configured as an OpenAI Sites project.
 
 Read [`AGENTS.md`](AGENTS.md) before changing the app or hosting configuration.
 Repository-wide architecture and conventions live in
@@ -28,10 +27,7 @@ The project requires Node.js `>=22.13.0` and does not use `wrangler.jsonc`.
 
 ## Project shape
 
-- `app/` contains the main page, artwork, latest-briefing experience, metadata,
-  and styling.
-- `app/latest-episode.json` is the checked-in fallback updated by the repository's
-  publication pipeline.
+- `app/` contains the main page, artwork, metadata, and styling.
 - `worker/index.ts` handles the Cloudflare/vinext request surface.
 - `.openai/hosting.json` declares the Sites project. Its D1 and R2 bindings are
   currently null.
