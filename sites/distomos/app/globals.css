@@ -190,6 +190,7 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 
 .price-grid, .work-grid { display: grid; gap: 16px; margin-top: 24px; }
 .price { font-family: var(--serif); font-size: 40px; margin: 0 0 8px; color: var(--ink); }
+.price-grid .price { font-size: clamp(28px, 2.4vw, 36px); white-space: nowrap; }
 .free-offer { margin-top: 24px; }
 .free-offer a, .back-home a, .prose a, .section-lead a { display: inline-flex; align-items: center; min-height: 44px; }
 .work-card .text-link { display: inline-block; margin-top: 8px; }
@@ -334,13 +335,17 @@ h3 { font-size: 24px; margin: 0 0 8px; }
   .hero { grid-template-columns: 1.3fr 0.9fr; align-items: start; padding-top: 72px; }
   .page-hero { grid-template-columns: 1fr; }
   .split { grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
-  .price-grid, .work-grid { grid-template-columns: repeat(3, 1fr); }
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
   .work-grid { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr 1fr; }
   .form-grid .full { grid-column: 1 / -1; }
   .footer-grid { grid-template-columns: 1.2fr 1fr; }
   .demo-stats { grid-template-columns: repeat(3, 1fr); }
   .run-compare { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 1100px) {
+  .price-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -25,6 +25,11 @@ test("server-renders the finished Distomos homepage", async () => {
   assert.match(html, /January 31, 2027/);
   assert.match(html, /March 28, 2029/);
   assert.match(html, /href="\/scriptrunner-cloud"/);
+  assert.match(html, /\$950/);
+  assert.match(html, /\$3,500/);
+  assert.match(html, /\$6,000/);
+  assert.match(html, /Custom quote/);
+  assert.doesNotMatch(html, /\$11,000/);
   assert.match(html, /Monday Numbers/);
   assert.match(html, /https:\/\/monday\.distomostech\.com/);
   assert.match(html, /does not run payroll/);
@@ -74,7 +79,12 @@ test("server-renders the ScriptRunner Cloud page", async () => {
   assert.doesNotMatch(html, /Tested against mocked Jira so far/);
   assert.match(html, /\$950/);
   assert.match(html, /\$3,500/);
-  assert.match(html, /\$11,000/);
+  assert.match(html, /\$6,000/);
+  assert.match(html, /Custom quote/);
+  assert.match(html, /Starter port/);
+  assert.match(html, /Standard port/);
+  assert.doesNotMatch(html, /\$11,000/);
+  assert.doesNotMatch(html, /up to 40 scripts/);
   assert.match(html, /5 business days/);
   assert.match(html, /mailto:james@distomostech\.com/);
   assert.match(html, /<form/);

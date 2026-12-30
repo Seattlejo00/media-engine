@@ -35,7 +35,7 @@ const faqs = [
   ],
   [
     "What do the prices cover?",
-    "$950 audits up to 50 scripts. $3,500 ports up to 10 scripts. $11,000 ports up to 40 scripts. Ports include behavior tests.",
+    "$950 audits up to 50 scripts. The starter port is $3,500 for up to 5 scripts. The standard port is $6,000 for up to 10 scripts and includes event-driven recompute so values stay current in search and filters. More than 10 scripts is a custom quote.",
   ],
   [
     "How do I send scripts?",
@@ -189,14 +189,19 @@ export default function ScriptRunnerCloudPage() {
               <p>Up to 50 scripts. Inventory, Cloud risk, and a recommended port order.</p>
             </article>
             <article>
-              <p className="price-kicker">Port</p>
+              <p className="price-kicker">Starter port</p>
               <p className="price">$3,500</p>
-              <p>Up to 10 scripts, with behavior tests for each port.</p>
+              <p>Up to 5 scripts, with behavior tests for each port.</p>
             </article>
             <article>
-              <p className="price-kicker">Port</p>
-              <p className="price">$11,000</p>
-              <p>Up to 40 scripts, with behavior tests for each port.</p>
+              <p className="price-kicker">Standard port</p>
+              <p className="price">$6,000</p>
+              <p>Up to 10 scripts, with behavior tests for each port, including event-driven recompute so values stay current in search and filters.</p>
+            </article>
+            <article>
+              <p className="price-kicker">11+ scripts</p>
+              <p className="price">Custom quote</p>
+              <p>More than 10 scripts. Scope and price are set in writing before work starts.</p>
             </article>
           </div>
         </section>

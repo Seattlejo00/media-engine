@@ -117,14 +117,19 @@ export default function Home() {
                 <p>Up to 50 scripts. Inventory, Cloud risk, and a recommended port order.</p>
               </article>
               <article>
-                <p className="price-kicker">Port</p>
+                <p className="price-kicker">Starter port</p>
                 <p className="price">$3,500</p>
-                <p>Up to 10 scripts, with behavior tests for each port.</p>
+                <p>Up to 5 scripts, with behavior tests for each port.</p>
               </article>
               <article>
-                <p className="price-kicker">Port</p>
-                <p className="price">$11,000</p>
-                <p>Up to 40 scripts, with behavior tests for each port.</p>
+                <p className="price-kicker">Standard port</p>
+                <p className="price">$6,000</p>
+                <p>Up to 10 scripts, with behavior tests for each port, including event-driven recompute so values stay current in search and filters.</p>
+              </article>
+              <article>
+                <p className="price-kicker">11+ scripts</p>
+                <p className="price">Custom quote</p>
+                <p>More than 10 scripts. Scope and price are set in writing before work starts.</p>
               </article>
             </div>
             <p className="free-offer">
