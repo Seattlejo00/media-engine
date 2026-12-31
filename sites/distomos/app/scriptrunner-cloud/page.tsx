@@ -171,6 +171,10 @@ export default function ScriptRunnerCloudPage() {
                 </li>
               </ul>
             </div>
+            <p className="limit-note">
+              In a separate Jira Cloud test, 24 of 28 cases passed across two listeners, a validator and a scripted field.{" "}
+              <Link href="/scriptrunner-cloud/case-study">Read the ScriptRunner Cloud case study</Link>
+            </p>
           </div>
         </section>
 
