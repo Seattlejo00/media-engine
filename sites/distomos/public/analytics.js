@@ -3,7 +3,7 @@
       || window.distomosAnalyticsLoaded) return;
   window.distomosAnalyticsLoaded = true;
 
-  const pages = new Set(["/", "/scriptrunner-cloud", "/business"]);
+  const pages = new Set(JSON.parse(document.currentScript?.dataset.pages || "[]"));
   const actions = new Map([
     ["Get a free 5-script risk report", "cta-free-risk-report"],
     ["Ask questions without sending code", "cta-no-code-questions"],

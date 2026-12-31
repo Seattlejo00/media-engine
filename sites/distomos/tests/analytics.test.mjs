@@ -6,6 +6,7 @@ import vm from "node:vm";
 import worker from "../dist/server/index.js";
 
 const origin = "https://distomostech.com";
+const articles = ["/scriptrunner-cloud/case-study", "/scriptrunner-cloud/lessons"];
 const emailHeader = "oai-authenticated-user-email";
 
 test("worker aggregates only valid events and restricts the 30-day report", async (t) => {
@@ -37,6 +38,10 @@ test("worker aggregates only valid events and restricts the 30-day report", asyn
     assert.equal((await post(invalid)).status, 400);
   }
   assert.deepEqual(sqlite.prepare("SELECT count FROM daily_analytics").all().map(r => r.count), [2]);
+  for (const page of articles) {
+    assert.equal((await post({ ...view, page })).status, 204);
+  }
+  assert.equal((await post({ ...view, page: "/unknown" })).status, 400);
   sqlite.exec("INSERT INTO daily_analytics VALUES ('2000-01-01','/','page-view',999)");
   const anonymous = await report();
   assert.match(await anonymous.text(), /signin-with-chatgpt\?return_to=%2Fanalytics/);
@@ -49,7 +54,8 @@ test("worker aggregates only valid events and restricts the 30-day report", asyn
   }
   assert.equal(owner.status, 200);
   const html = await owner.text();
-  assert.match(html, /Total<\/th><td>2<\/td>/);
+  assert.match(html, /Total<\/th><td>4<\/td>/);
+  for (const page of articles) assert.ok(html.includes(`<th scope="row">${page}</th><td>1</td>`));
   assert.equal(html.match(/\d{4}-\d{2}-\d{2}/g).length, 30);
   assert.doesNotMatch(html, /@|analytics\.js|999/);
 });
@@ -58,7 +64,8 @@ test("script deduplicates navigation and captures both CTA click types", async (
   const script = await readFile(new URL("../dist/client/analytics.js", import.meta.url), "utf8");
   const location = { hostname: "localhost", pathname: "/" };
   const handlers = {};
-  const target = { addEventListener(name, fn) { handlers[name] = fn; } };
+  const pages = await readFile(new URL("../build/analytics-pages.json", import.meta.url), "utf8");
+  const target = { currentScript: { dataset: { pages } }, addEventListener(name, fn) { handlers[name] = fn; } };
   const history = { pushState() {}, replaceState() {} };
   const sent = [];
   const context = vm.createContext({ window: target, document: target, location, history,
@@ -85,6 +92,11 @@ test("script deduplicates navigation and captures both CTA click types", async (
   click("click", 0, " Get a free 5-script risk report ");
   click("auxclick", 1, "Ask questions without sending code");
   click("auxclick", 2, "Ask questions without sending code");
+  for (const page of articles) {
+    location.pathname = page;
+    history.pushState();
+    handlers["distomos:navigation"]();
+  }
   location.pathname = "/analytics";
   history.pushState();
   assert.deepEqual(sent.map(([url, options]) => {
@@ -97,5 +109,6 @@ test("script deduplicates navigation and captures both CTA click types", async (
     ["page-view", "/"], ["page-view", "/business"], ["page-view", "/scriptrunner-cloud"],
     ["page-view", "/business"], ["page-view", "/scriptrunner-cloud"],
     ["cta-free-risk-report", "/scriptrunner-cloud"], ["cta-no-code-questions", "/scriptrunner-cloud"],
+    ...articles.map(page => ["page-view", page]),
   ]);
 });
