@@ -279,13 +279,18 @@ export default function CaseStudy() {
             client to decide, not hidden.
           </p>
           <p>
-            <strong>5. Screens now matter.</strong> Server&apos;s <code>IssueManager</code> ignored screens.
-            Cloud&apos;s REST create and edit only accept fields that are on the relevant screen (Adaptavist
-            documents this for edits <a href="#ref-A11">[A11]</a>). <em>Handled:</em> the test plan includes a
-            deliberate failure case (Lead field removed from the create screen) so the error is recognisable
-            when it happens for real. <em>Live result:</em> that failure did not happen. The sub-tasks were
-            created with Lead set even though Lead was off the screen (case S7 below), and I don&apos;t know why
-            yet.
+            <strong>5. Screens no longer block API writes.</strong> Server&apos;s <code>IssueManager</code>{" "}
+            ignored screens. I expected Cloud&apos;s REST create and edit to accept only fields on the relevant
+            screen (Adaptavist documents this for edits <a href="#ref-A11">[A11]</a>), so the test plan
+            includes a deliberate failure case with the Lead field removed from the create screen.{" "}
+            <em>Live result:</em> my expectation was out of date. Since October 2025, Atlassian&apos;s issue
+            create and issue edit APIs no longer require a field to be on a screen. The field still needs to be
+            associated with the project and issue type, as{" "}
+            <a href="https://community.developer.atlassian.com/t/deprecation-of-override-screen-security/97153">
+              Atlassian announced
+            </a>
+            . The sub-tasks were created with Lead set even though Lead was off the screen (case S7 below).
+            That matches the change, but I haven&apos;t isolated it with a separate test.
           </p>
           <p>
             <strong>6. Usernames are gone.</strong> Reporter and assignee are copied by <code>accountId</code>{" "}
@@ -401,9 +406,15 @@ export default function CaseStudy() {
             sub-task create to fail with HTTP 400 (point 5 above). That didn&apos;t happen. All five sub-tasks
             were created, each with Lead set, and the log showed no warning or error. While Lead was off the
             screen, Jira&apos;s create metadata for Sub-task left it out, so the screen change did take effect.
-            Jira accepted the write anyway. This listener runs as the ScriptRunner add-on user, and that may be
-            the reason, but I haven&apos;t confirmed it. Here&apos;s what I can say for sure: on this site, the
-            screen did not block this write. I would not rely on that either way until I know why.
+            Jira accepted the write anyway. My expectation was out of date: since October 2025,
+            Atlassian&apos;s issue create and issue edit APIs no longer require a field to be on a screen, as
+            long as the field is associated with the project and issue type (
+            <a href="https://community.developer.atlassian.com/t/deprecation-of-override-screen-security/97153">
+              Atlassian&apos;s announcement
+            </a>
+            ). That matches what I saw, but I haven&apos;t isolated it with a separate test. S7 stays recorded
+            as a failure against the result I originally expected. If you&apos;re porting a script that relies
+            on a screen to stop a field being set, don&apos;t count on that for REST writes.
           </p>
           <p>
             <strong>P6 blocked.</strong> This case checks that when User B closes the last child, the
@@ -517,6 +528,10 @@ export default function CaseStudy() {
             If it would help, send me five of your scripts and I will write up a short risk report for free:
             what ports directly, what changes behaviour, and what has no Cloud equivalent. No obligation.{" "}
             <a href="/scriptrunner-cloud#risk-report">Get a free 5-script risk report</a>.
+          </p>
+          <p>
+            More on what the testing taught me:{" "}
+            <a href="/scriptrunner-cloud/lessons">What testing four ScriptRunner ports on Jira Cloud taught me</a>.
           </p>
           <details id="plan">
             <summary>Test plan for all 28 cases</summary>
