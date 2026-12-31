@@ -61,6 +61,10 @@ export default function Home() {
               {" "}
               <Link href="/scriptrunner-cloud#demo">Full results and limits</Link>
             </p>
+            <p className="limit-note">
+              In a separate Jira Cloud test, 24 of 28 cases passed across two listeners, a validator and a scripted field.{" "}
+              <Link href="/scriptrunner-cloud/case-study">Read the ScriptRunner Cloud case study</Link>
+            </p>
           </aside>
         </section>
 
@@ -86,7 +90,7 @@ export default function Home() {
                 scripted fields. When I tested them on Jira Cloud, reading an issue through the API didn&apos;t
                 trigger the calculation; Forge runs it only when someone opens the issue in Jira. So I added a separate
                 step to calculate and store the values. Without updates when related issues change, filters can show
-                an old value or none at all. My test didn&apos;t cover ScriptRunner Cloud.
+                an old value or none at all. That Forge test didn&apos;t cover ScriptRunner Cloud.
               </p>
               <p>
                 My demo calculated and stored those values, and I ran that step from the test harness. It didn&apos;t

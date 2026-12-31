@@ -144,3 +144,20 @@ test("ships the required imagery and site metadata", async () => {
   await access(new URL("../public/og.png", import.meta.url));
   await access(new URL("../public/favicon.svg", import.meta.url));
 });
+
+test("links both landing pages to the four-script case study", async () => {
+  const path = "/scriptrunner-cloud/case-study";
+  for (const entry of ["/", "/scriptrunner-cloud"]) {
+    assert.ok((await (await render(entry)).text()).includes(`href="${path}"`));
+  }
+  const response = await render(path);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /24 of 28 cases passed in full/);
+  assert.match(html, /id="results"/);
+  assert.match(html, /Dmitriy Tsyganok/);
+  assert.match(html, /Javier Orellana/);
+  assert.match(html, /href="\/scriptrunner-cloud#risk-report"/);
+  assert.doesNotMatch(html, personalDetailPattern);
+  assert.doesNotMatch(html, /monday|tel:|<img\b/i);
+});

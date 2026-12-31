@@ -454,3 +454,26 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 .risk-form-fallback { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
 .risk-form-fallback a { color: var(--accent-ink); text-decoration: underline; }
 @media (max-width: 600px) { .risk-form { padding: 12px; } }
+
+.study { max-width: 820px; font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere; }
+.study :where([id]) { scroll-margin-top: 96px; }
+.study h1 { font-size: clamp(2.25rem, 5vw, 3.65rem); }
+.study h2 { margin-top: 3rem; }
+.study h3 { margin: 2rem 0 1rem; font-size: 1.75rem; line-height: 1.2; }
+.study h4 { margin: 1.5rem 0 .75rem; font-weight: 700; }
+.study blockquote { border-left: 4px solid var(--accent); background: var(--card); padding: 1.25rem; margin: 2rem 0 1rem; }
+.study blockquote p { margin: 0; }
+.study nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: 1rem; }
+.study ul, .study ol { padding-left: 1.4rem; margin-bottom: 1.5rem; list-style: disc; }
+.study ol { list-style: decimal; }
+.study li { margin-bottom: .6rem; }
+.study code { font-size: .9em; }
+.study .code-block { margin: 1rem 0 1.75rem; }
+.study .code-block pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; }
+.study .case-table { min-width: 600px; font-size: 1rem; line-height: 1.5; }
+.study .case-table th, .study .case-table td { padding: .75rem; }
+.study .case-table th, .study .case-table code { font-size: .875rem; }
+.study .case-table td:first-child { width: 21%; }
+.study details { border-block: 1px solid var(--line); padding-block: 1rem; margin: 2rem 0; }
+.study summary { cursor: pointer; color: var(--accent-ink); font-weight: 700; }
+.study details[open] summary { margin-bottom: 1rem; }
