@@ -1,4 +1,6 @@
-export const pages = ["/", "/scriptrunner-cloud", "/business"];
+import pages from "../build/analytics-pages.json";
+
+export { pages };
 export const events = ["page-view", "cta-free-risk-report", "cta-no-code-questions", "risk-report-submitted"];
 const owners = new Set([
   "50a3a64ac95f7596f5f44c609450f23dc243e6093cf7125f3c4a4c5456a500af",

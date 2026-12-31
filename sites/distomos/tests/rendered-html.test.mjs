@@ -162,3 +162,15 @@ test("links both landing pages to the four-script case study", async () => {
   assert.doesNotMatch(html, personalDetailPattern);
   assert.doesNotMatch(html, /monday|tel:|<img\b/i);
 });
+
+test("both articles load the tracker with the same public routes", async () => {
+  const pages = JSON.parse(await readFile("build/analytics-pages.json", "utf8"));
+  for (const path of ["/scriptrunner-cloud/case-study", "/scriptrunner-cloud/lessons"]) {
+    const html = await (await render(path)).text();
+    const scripts = html.match(/<script[^>]*src="\/analytics\.js"[^>]*>/g);
+    assert.equal(scripts?.length, 1);
+    const data = scripts[0].match(/data-pages="([^"]+)"/)[1].replaceAll("&quot;", '"');
+    assert.deepEqual(JSON.parse(data), pages);
+    assert.ok(pages.includes(path));
+  }
+});

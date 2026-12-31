@@ -38,14 +38,16 @@ The project requires Node.js `>=22.13.0` and does not use `wrangler.jsonc`.
 
 On distomostech.com and www.distomostech.com, `/analytics.js` posts
 `page-view`, `cta-free-risk-report`, and `cta-no-code-questions` to
-`POST /api/analytics` for `/`, `/scriptrunner-cloud`, and `/business`.
+`POST /api/analytics` for all static app pages. The build generates the shared
+route list for the browser, collector and dashboard. Dynamic segments are
+excluded to avoid recording visitor-specific paths.
 D1 stores counts by Denver calendar day, path, and event. No cookies,
 visitor IDs, or referrers are used. Counts measure actions, not unique visitors.
 
 Open `/analytics` directly for the last 30 days. The worker checks the
 Sites-provided sign-in email against SHA-256 hashes of normalized owner
 addresses. Only trust these headers behind Sites Dispatch.
-Run `node --test tests/*.mjs` after building to include the analytics checks.
+Run `npm test` to build and run the rendered-page and analytics checks.
 
 ## Workspace Auth Headers
 

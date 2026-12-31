@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import pages from "../build/analytics-pages.json";
 import { AnalyticsNavigation } from "./analytics-navigation";
 
 export const metadata: Metadata = {
@@ -33,7 +34,7 @@ export default function RootLayout({
       <body>
         {children}
         <AnalyticsNavigation />
-        <script src="/analytics.js" defer />
+        <script src="/analytics.js" data-pages={JSON.stringify(pages)} defer />
       </body>
     </html>
   );
