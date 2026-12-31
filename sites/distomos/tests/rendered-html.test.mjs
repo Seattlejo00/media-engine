@@ -74,6 +74,7 @@ test("server-renders the ScriptRunner Cloud page", async () => {
   assert.doesNotMatch(html, /Monday Numbers|monday\.distomostech\.com/i);
   assert.doesNotMatch(html, /real Jira Cloud test is in progress/);
   assert.doesNotMatch(html, /Tested against mocked Jira so far/);
+  assert.match(html, /<h2>Single-script pilot<\/h2>.*About \$500 fixed.*<\/section>\s*<section [^>]*id="pricing"/s);
   assert.match(html, /\$950/);
   assert.match(html, /\$3,500/);
   assert.match(html, /\$6,000/);

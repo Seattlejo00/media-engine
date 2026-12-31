@@ -294,6 +294,19 @@ export default function ScriptRunnerCloudPage() {
           </div>
         </section>
 
+        <section className="shell section" id="single-script-pilot">
+          <h2>Single-script pilot</h2>
+          <p className="price"><strong>About $500 fixed</strong></p>
+          <p className="section-lead">Want to see how I’d handle one of your scripts before committing to the $950 audit or a $3,500 or $6,000 port package? I’ll port and test one simple ScriptRunner script from Jira Data Center or Server to Jira Cloud.</p>
+          <ul className="plain-list section-lead">
+            <li><strong>Send me</strong> the script, a short description of what it does and an example of the expected behavior.</li>
+            <li><strong>Before you pay</strong>, I’ll confirm in writing whether the script fits the pilot. Listeners and Forge are out of scope.</li>
+            <li><strong>You’ll get</strong> the Jira Cloud script, a written test plan, results comparing the Cloud version with the original behavior, and 14 days of defect fixes.</li>
+          </ul>
+          <p className="section-lead">In my <a href="https://distomostech.com/scriptrunner-cloud/case-study">case study</a>, I ported 4 public ScriptRunner Server scripts to Jira Cloud. Of 28 test cases, 24 passed in full, 1 failed, 1 was partial, 1 was blocked and 1 was not run. I traced the failure to Atlassian’s October 2025 change. The create and edit APIs no longer enforce screens.</p>
+          <p className="section-lead">Use the contact option on this site to send me your script for review.</p>
+        </section>
+
         <section className="shell section" id="pricing">
           <p className="index">04 / Pricing</p>
           <h2>Start with an audit, or port a set number of scripts.</h2>
